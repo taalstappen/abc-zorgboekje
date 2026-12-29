@@ -10,7 +10,97 @@
 #startGuide .guide-step{font-weight:700;color:#176e82;font-size:.9rem}
 #startGuide .guide-option{border:2px solid #176e82;border-radius:12px;padding:14px;font-weight:700;margin:12px 0}
 #startGuide .guide-back{background:transparent!important;color:var(--ink,#19383e)!important;border:1px solid #b9d2d6!important}
-@media screen and (min-width:900px){main,header .inner{max-width:900px}#editor textarea{min-height:160px}} .spell-hint{font-size:.8em;color:var(--muted);font-weight:400}#guideWaiting{text-align:center}#guideWaiting img{width:110px;height:110px;object-fit:contain;animation:abcWalk 1.2s ease-in-out infinite}@keyframes abcWalk{0%,100%{transform:translateX(-20px) rotate(-5deg)}50%{transform:translateX(20px) translateY(-7px) rotate(5deg)}}@media(prefers-reduced-motion:reduce){#guideWaiting img{animation:none}}</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><style>.install-card{margin-top:22px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.install-intro{display:flex;align-items:center;gap:12px}.install-intro img{width:65px;height:65px;flex:0 0 65px;border-radius:12px;object-fit:contain}.install-intro h2{margin:0 0 5px}.install-intro p{margin:0;color:var(--muted)}.install-card button{margin-top:12px;width:100%}#startGuide .install-intro h2{margin:0;font-size:1.2rem}</style></head><body><header><div class="inner"><div><h1>ABC Zorgboekje</h1><p>Mijn persoonlijke zorgkennis</p></div><button class="headbtn" id="settingsBtn" aria-label="Instellingen">⚙ Instellingen</button></div></header><main><section class="panel" id="settings" hidden><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">Instellingen</h2><button type="button" class="btn secondary" id="homeBtn" style="flex:0 0 auto">⌂ Terug naar Home</button></div><div class="settings-grid"><div><label for="theme">Weergave</label><select id="theme"><option value="light">Lichte modus</option><option value="dark">Donkere modus</option></select></div><div><label for="font">Lettertype</label><select id="font"><option value="system">Standaard</option><option value="arial">Arial</option><option value="georgia">Georgia</option></select></div><div><label for="size">Tekstgrootte</label><select id="size"><option value="16">Normaal</option><option value="18">Groot</option><option value="20">Extra groot</option></select></div></div><div id="installSettings" hidden class="install-card"><div class="install-intro"><img src="./icon-192.png" alt="ABC Zorgboekje-app-icoon" width="65" height="65"><div><h2>Jouw ABC Zorgboekje altijd bij de hand!</h2><p>Plaats het app-icoon op jouw scherm.</p></div></div><button type="button" class="btn" id="installSettingsBtn">Ja, plaats het app-icoon</button><p id="installSettingsHelp" hidden role="status" class="hint"></p></div><div id="bookTools" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px"><h2>Opslag, back-up en printen</h2><div id="toolsContent" style="margin-top:16px"><h2>Google Drive</h2><p class="hint">Log in bij Google om je zorgboekje daar te bewaren.</p><button type="button" class="btn secondary" id="guideOpenSettings" style="margin-bottom:12px">Google Drive instellen</button><div class="row"><button class="btn" id="googleConnect">Inloggen bij Google</button><button class="btn secondary" id="googleDisconnect" disabled>Verbinding verbreken</button></div><p class="status" id="googleStatus" role="status">Nog niet verbonden. Alleen beschikbaar op de online GitHub-website.</p><div style="margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:12px"><h2>📁 Mijn map in Google Drive</h2><p>Je zorgboekje komt in jouw cloudopslag van Google Drive.</p><p>De map heet: <strong>0-ABC Zorgboekje</strong>.</p><p><strong>Let op!</strong> Verwijder de map 0-ABC Zorgboekje en het JSON-bestand niet. Verwijder je de map of het JSON-bestand? Dan raak je al jouw aantekeningen in Google Drive kwijt. Maak daarom regelmatig een back-up.</p><div id="photoTip" hidden style="margin:12px 0;padding:12px 14px;border-radius:12px;background:#e7f3ff;color:#174c83;border-left:4px solid #3283c7"><strong>💡 Tip – Eigen foto's bewaren</strong><p style="margin:6px 0 0">Je kunt foto's bewaren in Google Drive.</p><p style="margin:6px 0 0">Gebruik de map <strong>Mijn foto's</strong> binnen <strong>0-ABC Zorgboekje</strong>. Volg de privacyregels van jouw opleiding en werkplek.</p></div><button type="button" class="btn secondary" id="setupVisibleDrive" disabled>✓ Ik geef toestemming</button><p class="status" id="visibleDriveStatus" role="status">Log eerst in bij Google.</p></div><div class="row" id="cloudPendingRow" style="margin-top:12px" hidden><button class="btn secondary" id="googleUpload" disabled>↑ Bewaar in Google Drive</button></div><div class="row" style="margin-top:12px"><button class="btn secondary" id="googleDownload" disabled>↓ Haal mijn zorgboekje op</button></div><p class="hint">Heb je een nieuwe computer? Met deze knop haal je jouw notities op uit Google Drive. Je krijgt eerst een waarschuwing.</p><p class="hint">De knop om te bewaren verschijnt als je nieuwe notities hebt. Maak ook regelmatig een back-up.</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Back-up</h2><p class="hint">Download een reservekopie van je notities of zet een eerdere back-up terug. Je kunt de kopie zelf bewaren in iCloud Drive of OneDrive.</p><div class="row"><button class="btn" id="exportBtn">↓ Back-up opslaan</button><button class="btn secondary" id="importBtn">↑ Back-up openen</button><input class="hidden" id="fileInput" type="file" accept="application/json,.json"></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Printen</h2><p class="hint">Print alleen ingevulde notities. Kies A4 liggend, dubbelzijdig en omslaan over de korte zijde.</p><button class="btn" id="printBtn" style="width:100%">▤ Print als A5-boekje</button><button class="btn secondary" id="downloadPrintBtn" style="width:100%;margin-top:10px">↓ Download printversie (HTML)</button><p class="hint">Werkt de printknop niet in de voorbeeldweergave? Download de printversie en open deze in Chrome, Safari of Edge.</p><p class="status">Op de buitenste achterzijde staat de Taalstappen-afbeelding klein rechtsonder. Bij het afdrukken van één vel staat die op de linkerhelft van de eerste afdrukzijde (de buitenkant van het gevouwen boekje).</p></div></div></section><section class="panel"><h2>Zoek op beginletter</h2><p class="hint">Tik op een letter om jouw ziektebeelden en woorden te bekijken.</p><div class="alphabet" id="alphabet"></div></section><section class="panel"><div class="row"><h2 id="sectionTitle" style="margin:0">Alle notities</h2><button class="btn" id="newBtn" style="flex:0 0 auto">+ Nieuw</button></div><label for="search">Zoek een ziektebeeld of woord</label><input id="search" type="search" placeholder="Bijv. dementie of oedeem"><div class="row" style="margin-top:12px"><label for="filterType" style="margin:0;flex:0 0 auto">Toon</label><select id="filterType"><option value="all">Alles</option><option value="disease">Ziektebeelden</option><option value="term">Medische woorden</option></select></div><div id="entries"></div><div id="unsyncedLegend" class="row" style="margin-top:12px;align-items:center;gap:10px;flex-wrap:wrap" hidden><span class="hint"><span class="sync-star">★</span> Nog niet opgeslagen in Google Drive</span><button type="button" class="btn secondary" id="syncNowBtn" style="width:auto;flex:0 0 auto;padding:9px 14px">↑ Nu naar Drive</button></div></section><section class="panel hidden" id="editor"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h2 id="editTitle" style="margin:0">Nieuwe notitie</h2><button type="button" class="btn secondary" id="editorHomeBtn" style="flex:0 0 auto">⌂ Terug naar Home</button></div><label for="entryType">Wat wil je toevoegen?</label><select id="entryType"><option value="disease">Ziektebeeld</option><option value="term">Medisch woord</option></select><label for="disease" id="nameLabel">Naam ziektebeeld (Nederlands)</label><input id="disease" lang="nl" spellcheck="true" maxlength="70" placeholder="Bijv. dementie"><label for="features" id="featuresLabel">Kenmerken / mijn uitleg</label><textarea id="features" spellcheck="false" autocorrect="off" maxlength="420" rows="5" placeholder="Welke symptomen en signalen herken je?"></textarea><p class="counter" id="featuresCount">0 / 420 tekens</p><label for="tips" id="tipsLabel">Tips en adviezen</label><textarea id="tips" spellcheck="false" autocorrect="off" maxlength="420" rows="5" placeholder="Wat helpt bij de zorg en begeleiding?"></textarea><p class="counter" id="tipsCount">0 / 420 tekens</p><div id="termLinks" hidden><label for="termDiseaseLinks">Koppel dit woord aan ziektebeelden (optioneel)</label><div id="termDiseaseLinks" class="link-options"></div><p class="hint">Eén woord kan bij meerdere ziektebeelden horen. Je hoeft de uitleg maar één keer te schrijven.</p></div><div id="diseaseLinks" hidden><label for="relatedDiseases">Gekoppelde ziektebeelden</label><div id="relatedDiseases" class="link-options"></div><p class="hint">Kies ziektebeelden die bij elkaar horen. De koppeling is bij beide zichtbaar.</p><label>Gekoppelde medische woorden</label><div id="diseaseTermLinks" class="link-options"></div><p class="hint">Klik op ‘Bekijk uitleg’ naast een gekoppeld woord.</p><div id="termPreview" class="term-preview" hidden><h3 id="termPreviewTitle"></h3><p id="termPreviewMeaning" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><h4 id="termPreviewExtraTitle" hidden>Praktijkvoorbeeld / extra uitleg</h4><p id="termPreviewExtra" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><button type="button" class="btn secondary" id="backToDisease">← Terug naar ziektebeeld</button></div></div><p class="hint">De naam is Nederlands. De uitleg mag in het Nederlands, je thuistaal of beide. Spellingcontrole alleen bij de Nederlandse naam. Per notitie past maximaal één A5-pagina in het geprinte boekje.</p><div class="row" style="margin-top:14px"><button class="btn secondary" id="saveLocalBtn">Lokaal opslaan</button><button class="btn" id="saveDriveBtn">Opslaan in Google Drive</button><button class="btn secondary" id="cancelBtn">Annuleren</button><button class="btn secondary danger" id="deleteBtn">Verwijderen</button></div><p class="status" id="saveStatus" role="status"></p><p class="hint" style="margin-top:8px"><span class="sync-star">★</span> = nog niet opgeslagen in Google Drive. Ook zonder internet kun je lokaal opslaan.</p></section><div class="footer">Voor persoonlijke studieaantekeningen • Controleer medische informatie altijd <strong>zelf</strong> bij betrouwbare bronnen en volgens de regels van je opleiding of werk. <a href="privacy.html" style="color:inherit">Privacybeleid</a><div style="margin-top:8px">Ontwikkeld door Taalstappen in samenwerking met ChatGPT (OpenAI).</div></div></main><div id="printArea"></div><div id="startGuide" hidden role="dialog" aria-modal="true" aria-label="Welkom bij het ABC Zorgboekje"><div class="guide-card">
+@media screen and (min-width:900px){main,header .inner{max-width:900px}#editor textarea{min-height:160px}} .spell-hint{font-size:.8em;color:var(--muted);font-weight:400}#guideWaiting{text-align:center}#guideWaiting img{width:110px;height:110px;object-fit:contain;animation:abcWalk 1.2s ease-in-out infinite}@keyframes abcWalk{0%,100%{transform:translateX(-20px) rotate(-5deg)}50%{transform:translateX(20px) translateY(-7px) rotate(5deg)}}@media(prefers-reduced-motion:reduce){#guideWaiting img{animation:none}}</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><style>.install-card{margin-top:22px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.install-intro{display:flex;align-items:center;gap:12px}.install-intro img{width:65px;height:65px;flex:0 0 65px;border-radius:12px;object-fit:contain}.install-intro h2{margin:0 0 5px}.install-intro p{margin:0;color:var(--muted)}.install-card button{margin-top:12px;width:100%}#startGuide .install-intro h2{margin:0;font-size:1.2rem}</style><style>.sync-star{color:var(--muted);font-size:.8em;font-weight:400}.bulk-check{width:auto;flex:0 0 auto;min-width:20px;min-height:20px}.bulk-label{display:flex;align-items:center;gap:10px;margin:0;flex:1}.bulk-label input{width:auto}</style><style>
+#pendingNotePicker{margin:10px 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+#pendingNotePicker summary{cursor:pointer;color:var(--accent);font-weight:600;padding:3px 0}
+#pendingNoteOptions{max-height:240px;overflow:auto;padding:2px 0}
+#pendingNoteOptions label{display:flex;align-items:center;gap:10px;margin:0;padding:9px 2px;border-top:1px solid var(--line);font-weight:400;overflow-wrap:anywhere}
+#pendingNoteOptions input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--accent)}
+#conflictChoices{display:grid;gap:8px;margin:10px 0}
+#conflictReview{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.conflict-version{padding:10px;border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.conflict-version h3{margin:0 0 8px;font-size:1rem;color:var(--accent)}
+.conflict-version p{margin:5px 0}
+#conflictReview .btn{width:100%;margin:5px 0}
+#conflictReview textarea{min-height:110px;width:100%}
+#conflictReview .count{font-size:.85rem;color:var(--muted);text-align:right;margin:4px 0}
+#conflictReview .count.over{color:var(--ink);font-weight:700}
+</style><style>
+.note-list-disclosure{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.note-list-disclosure>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:12px 14px;min-height:44px}
+#termDiseaseDisclosure>summary,#relatedDiseaseDisclosure>summary,#diseaseTermDisclosure>summary{color:var(--accent);font-weight:400}
+.optional-link-word{color:#32CD32}
+.note-list-disclosure>summary:focus-visible{outline:3px solid #f3b44d;outline-offset:2px;border-radius:12px}
+.note-list-disclosure[open]>summary{border-bottom:1px solid var(--line)}
+.note-list-scroll{max-height:360px;max-height:min(45vh,360px);overflow-y:auto;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch;padding:0 12px}
+.note-list-disclosure .link-options{border:0;border-radius:0;max-height:240px;max-height:min(35vh,240px);padding:4px 12px}
+.note-list-disclosure .hint{padding:0 12px;margin:8px 0 12px}
+.note-list-disclosure .link-options .hint{padding:0}
+.note-list-disclosure .entry button{overflow-wrap:anywhere;min-width:0}
+.note-list-disclosure .pill{flex-shrink:0}
+@media(max-width:360px){.note-list-disclosure .entry .pill{max-width:36%;text-align:right}}
+</style><style>
+#practicePanel{margin-top:12px}
+#practicePanel .flashcard{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:20px 14px;text-align:center;overflow-wrap:anywhere}
+#practiceWord{font-size:1.55rem;font-weight:650;color:var(--accent);margin:8px 0}
+#practiceAnswer{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;text-align:left}
+#practiceExplanation,#practiceExtraText{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 12px}
+#practicePanel .btn{font-weight:400;min-height:44px}
+#practiceReveal,#practiceRestart{width:100%;margin-top:10px}
+#practiceChoices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#practiceChoices .btn{flex:1 1 140px}
+#practiceResult{padding:16px 12px;border:1px solid var(--line);border-radius:12px;text-align:center}
+</style></head><body><header><div class="inner"><div><h1>ABC Zorgboekje</h1><p>Mijn persoonlijke zorgkennis</p></div><button class="headbtn" id="settingsBtn" aria-label="Instellingen">⚙ Instellingen</button></div></header><main><section class="panel" id="settings" hidden><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">Instellingen</h2><button type="button" class="btn secondary" id="homeBtn" style="flex:0 0 auto">⌂ Terug naar Home</button></div><div class="settings-grid"><div><label for="theme">Weergave</label><select id="theme"><option value="light">Lichte modus</option><option value="dark">Donkere modus</option></select></div><div><label for="font">Lettertype</label><select id="font"><option value="system">Standaard</option><option value="arial">Arial</option><option value="georgia">Georgia</option></select></div><div><label for="size">Tekstgrootte</label><select id="size"><option value="16">Normaal</option><option value="18">Groot</option><option value="20">Extra groot</option></select></div></div><div id="installSettings" hidden class="install-card"><div class="install-intro"><img src="./icon-192.png" alt="ABC Zorgboekje-app-icoon" width="65" height="65"><div><h2>Jouw ABC Zorgboekje altijd bij de hand!</h2><p>Plaats het app-icoon op jouw scherm.</p></div></div><button type="button" class="btn" id="installSettingsBtn">Ja, plaats het app-icoon</button><p id="installSettingsHelp" hidden role="status" class="hint"></p></div><div id="bookTools" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px"><h2>Opslag, back-up en printen</h2><div id="toolsContent" style="margin-top:16px"><h2>Google Drive</h2><p class="hint">Log in bij Google om je zorgboekje daar te bewaren.</p><button type="button" class="btn secondary" id="guideOpenSettings" style="margin-bottom:12px">Google Drive instellen</button><div class="row"><button class="btn" id="googleConnect">Inloggen bij Google</button><button class="btn secondary" id="googleDisconnect" disabled>Verbinding verbreken</button></div><p class="status" id="googleStatus" role="status">Nog niet verbonden.</p><div style="margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:12px"><h2>📁 Mijn map in Google Drive</h2><p>Je zorgboekje komt in jouw cloudopslag van Google Drive.</p><p>De map heet: <strong>0-ABC Zorgboekje</strong>.</p><p><strong>Let op!</strong> Verwijder de map 0-ABC Zorgboekje en het JSON-bestand niet. Verwijder je de map of het JSON-bestand? Dan raak je al jouw aantekeningen in Google Drive kwijt. Maak daarom regelmatig een back-up.</p><div id="photoTip" hidden style="margin:12px 0;padding:12px 14px;border-radius:12px;background:#e7f3ff;color:#174c83;border-left:4px solid #3283c7"><strong>💡 Tip – Eigen foto's bewaren</strong><p style="margin:6px 0 0">Je kunt foto's bewaren in Google Drive.</p><p style="margin:6px 0 0">Gebruik de map <strong>Mijn foto's</strong> binnen <strong>0-ABC Zorgboekje</strong>. Volg de privacyregels van jouw opleiding en werkplek.</p></div><button type="button" class="btn secondary" id="setupVisibleDrive" disabled>✓ Ik geef toestemming</button><p class="status" id="visibleDriveStatus" role="status">Log eerst in bij Google.</p></div><div class="row" id="cloudPendingRow" style="margin-top:12px" hidden><button class="btn secondary" id="googleUpload" disabled>↑ Bewaar in Google Drive</button></div><div class="row" style="margin-top:12px"><button class="btn secondary" id="googleDownload" disabled>↓ Haal mijn zorgboekje op</button></div><p class="hint">Heb je een nieuwe computer? Met deze knop haal je jouw notities op uit Google Drive. Je krijgt eerst een waarschuwing.</p><p class="hint">De knop om te bewaren verschijnt als je nieuwe notities hebt. Maak ook regelmatig een back-up.</p><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Back-up</h2><p class="hint">Download een reservekopie van je notities of zet een eerdere back-up terug. Je kunt de kopie zelf bewaren in iCloud Drive of OneDrive.</p><div class="row"><button class="btn" id="exportBtn">↓ Back-up opslaan</button><button class="btn secondary" id="importBtn">↑ Back-up openen</button><input class="hidden" id="fileInput" type="file" accept="application/json,.json"></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h2>Printen</h2><p class="hint">Print alleen ingevulde notities. Kies A4 liggend, dubbelzijdig en omslaan over de korte zijde.</p><button class="btn" id="printBtn" style="width:100%">▤ Print als A5-boekje</button><button class="btn secondary" id="downloadPrintBtn" style="width:100%;margin-top:10px">↓ Download printversie (HTML)</button><p class="hint">Werkt de printknop niet in de voorbeeldweergave? Download de printversie en open deze in Chrome, Safari of Edge.</p><p class="status">Op de buitenste achterzijde staat de Taalstappen-afbeelding klein rechtsonder. Bij het afdrukken van één vel staat die op de linkerhelft van de eerste afdrukzijde (de buitenkant van het gevouwen boekje).</p></div></div></section><section class="panel"><h2>Zoek op beginletter</h2><p class="hint">Tik op een letter om jouw ziektebeelden en woorden te bekijken.</p><div class="alphabet" id="alphabet"></div></section><section class="panel"><div class="row"><h2 id="sectionTitle" style="margin:0">Alle notities</h2><button class="btn" id="newBtn" style="flex:0 0 auto">+ Nieuw</button></div><label for="search">Zoek een ziektebeeld of woord</label><input id="search" type="search" placeholder="Bijv. dementie of oedeem"><div class="row" style="margin-top:12px"><label for="filterType" style="margin:0;flex:0 0 auto">Toon</label><select id="filterType"><option value="all">Alles</option><option value="disease">Ziektebeelden</option><option value="term">Medische woorden</option></select></div><button type="button" class="btn secondary" id="selectBtn" style="margin-top:12px">Selecteren om te verwijderen</button><details class="note-list-disclosure" id="notesDisclosure"><summary>Bekijk notities <span id="notesListCount">(0)</span></summary><div id="entries" class="note-list-scroll" tabindex="0" role="region" aria-label="Notities"></div></details><div id="bulkTools" hidden><p id="bulkCount" class="hint"></p><button type="button" class="btn secondary danger" id="bulkDelete">Verwijder geselecteerde notities</button></div>
+<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+<div class="row" style="gap:8px">
+<button type="button" class="btn" id="practiceToggle" aria-expanded="false" aria-controls="practicePanel" style="flex:1 1 190px;font-weight:400">Woordenschat oefenen <span id="practiceCount">(0)</span></button>
+<button type="button" class="btn" id="diseasePracticeToggle" aria-expanded="false" aria-controls="practicePanel" style="flex:1 1 190px;font-weight:400">Ziektebeelden oefenen <span id="diseasePracticeCount">(0)</span></button>
+</div>
+<div id="practicePanel" hidden>
+<h3 id="practiceTitle" style="margin:12px 0 8px;color:var(--accent);font-size:1rem"></h3><p id="practiceEmpty" class="hint" hidden></p>
+<div id="practiceRound" hidden>
+<p id="practiceProgress" class="hint" role="status"></p>
+<div class="flashcard">
+<h3 id="practiceWord" tabindex="-1"></h3>
+<div id="practiceAnswer" hidden>
+<div id="practiceExplanationBlock"><p class="hint" id="practiceExplanationLabel" style="margin:0">Mijn uitleg</p><p id="practiceExplanation"></p></div>
+<div id="practiceExtraBlock" hidden><p class="hint" id="practiceExtraLabel" style="margin:0">Praktijkvoorbeeld / extra uitleg</p><p id="practiceExtraText"></p></div>
+</div>
+</div>
+<button type="button" class="btn" id="practiceReveal" aria-controls="practiceAnswer" aria-expanded="false">Bekijk mijn uitleg</button>
+<div id="practiceChoices" hidden>
+<button type="button" class="btn" id="practiceKnown">✓ Ik ken dit woord</button>
+<button type="button" class="btn secondary" id="practiceAgain">↻ Nog eens oefenen</button><button type="button" class="btn secondary" id="practicePause" style="flex:1 1 100%">⏸ Niet meer oefenen</button>
+</div>
+</div>
+<div id="practiceResult" hidden><p id="practiceResultText" role="status"></p><button type="button" class="btn" id="practiceRestart">Opnieuw oefenen</button></div>
+<button type="button" class="btn secondary" id="practiceClose" style="width:100%;margin-top:10px">Stoppen</button>
+</div>
+<details id="pausedPracticeDetails" class="note-list-disclosure"><summary>Gepauzeerde notities <span id="pausedPracticeCount">(0)</span></summary><p class="hint">Deze notities blijven in jouw zorgboekje. Kies Hervatten als je ze weer wilt oefenen.</p><div id="pausedPracticeList" class="note-list-scroll" tabindex="0" role="region" aria-label="Gepauzeerde notities"></div></details><p id="practiceSyncStatus" role="status" style="color:#32CD32;font-size:.9rem;margin:6px 0" hidden></p><p id="practiceError" class="hint" role="status" hidden></p>
+</div>
+</section><section class="panel" id="storagePanel"><h2>Mijn zorgboekje bewaren</h2><p id="totalCount" style="font-weight:650;margin:8px 0">Totaal: 0 notities</p><p id="syncHeadline" style="color:var(--accent);font-weight:650;margin:8px 0" role="status" hidden></p><p id="earlierSyncCount" style="color:var(--accent);margin:4px 0" hidden></p><p id="localStorageLabel" style="color:var(--accent);margin:4px 0" role="status"></p><div id="unsyncedLegend" hidden><p id="pendingCount" style="color:#32CD32;font-weight:400;margin:8px 0" hidden></p><p id="localRemovedCount" class="hint" style="margin:6px 0" hidden></p><p id="driveConnectionLabel" class="status" role="status"></p><p id="syncFeedback" class="hint" role="status" hidden></p><div id="conflictChoices" hidden></div>
+<div id="conflictReview" hidden>
+ <h3 id="conflictTitle" style="color:var(--accent);margin-top:0"></h3>
+ <p class="hint">Deze notitie is op twee apparaten aangepast. Bekijk beide versies en kies welke je wilt bewaren.</p>
+ <div class="conflict-version" id="conflictLocal"></div><div class="conflict-version" id="conflictCloud"></div>
+ <p class="hint">Kies je één versie? Dan vervang je de andere versie.</p>
+ <button type="button" class="btn secondary" id="chooseConflictLocal">Kies mijn versie</button>
+ <button type="button" class="btn secondary" id="chooseConflictCloud">Kies de Google-versie</button>
+ <button type="button" class="btn" id="showConflictMerge">Voeg beide teksten samen</button>
+ <div id="conflictMergeForm" hidden>
+  <h3>Mijn samengevoegde notitie</h3>
+  <p class="hint">Controleer de tekst. Pas deze aan als dat nodig is. Pas bij opslaan wordt de notitie vervangen.</p>
+  <div id="conflictMetaChoice" hidden><label for="conflictMeta">Welke naam, soort en koppelingen wil je gebruiken?</label><select id="conflictMeta"><option value="local">Mijn versie</option><option value="cloud">Google-versie</option></select></div>
+  <label for="conflictFeatures">Kenmerken / mijn uitleg</label><textarea id="conflictFeatures" rows="5" spellcheck="false"></textarea><p id="conflictFeaturesCount" class="count"></p>
+  <label for="conflictTips">Tips en adviezen / extra uitleg</label><textarea id="conflictTips" rows="5" spellcheck="false"></textarea><p id="conflictTipsCount" class="count"></p>
+  <button type="button" class="btn" id="saveConflictMerge">Opslaan in Google Drive</button>
+ </div>
+ <p id="conflictReviewStatus" class="status" role="status"></p>
+ <button type="button" class="btn secondary" id="closeConflictReview">Sluiten</button>
+</div><details id="pendingNotePicker" hidden><summary>Bekijk notities</summary><p class="hint">Kies welke notities je in Google Drive wilt bewaren.</p><div id="pendingNoteOptions"></div></details><button type="button" class="btn" id="syncNowBtn" style="width:100%">Nu synchroniseren met Google</button></div><div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+<button type="button" class="btn" id="trashToggle" aria-expanded="false" aria-controls="trashPanel" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:400"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Prullenbak – terugzetten <span id="trashCount">(0)</span></span></button>
+<div id="trashPanel" hidden style="padding-top:8px"><p class="hint">Je kunt verwijderde notities binnen 10 dagen terugzetten. Daarna worden ze bij gebruik van het zorgboekje uit de prullenbak verwijderd.</p><div id="trashItems"></div><p id="trashStatus" class="status" role="status"></p></div>
+</div></section><section class="panel hidden" id="editor"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h2 id="editTitle" style="margin:0">Nieuwe notitie</h2><button type="button" class="btn secondary" id="editorHomeBtn" style="flex:0 0 auto">⌂ Terug naar Home</button></div><label for="entryType">Wat wil je toevoegen?</label><select id="entryType"><option value="disease">Ziektebeeld</option><option value="term">Medisch woord</option></select><label for="disease" id="nameLabel">Naam ziektebeeld (Nederlands)</label><input id="disease" lang="nl" spellcheck="true" maxlength="70" placeholder="Bijv. dementie"><label for="features" id="featuresLabel">Kenmerken / mijn uitleg</label><textarea id="features" spellcheck="false" autocorrect="off" maxlength="420" rows="5" placeholder="Welke symptomen en signalen herken je?"></textarea><p class="counter" id="featuresCount">0 / 420 tekens</p><label for="tips" id="tipsLabel">Tips en adviezen</label><textarea id="tips" spellcheck="false" autocorrect="off" maxlength="420" rows="5" placeholder="Wat helpt bij de zorg en begeleiding?"></textarea><p class="counter" id="tipsCount">0 / 420 tekens</p><div id="termLinks" hidden><details class="note-list-disclosure" id="termDiseaseDisclosure"><summary>Notitie koppelen aan een <span class="optional-link-word">ziektebeeld</span> <span id="termDiseaseLinksCount">(0 gekoppeld)</span></summary><div id="termDiseaseLinks" class="link-options" tabindex="0" role="region" aria-label="Notitie koppelen aan een ziektebeeld"></div><p class="hint">Eén woord kan bij meerdere ziektebeelden horen. Je hoeft de uitleg maar één keer te schrijven.</p></details></div><div id="diseaseLinks" hidden><details class="note-list-disclosure" id="relatedDiseaseDisclosure"><summary>Notitie koppelen aan een <span class="optional-link-word">ziektebeeld</span> <span id="relatedDiseasesCount">(0 gekoppeld)</span></summary><div id="relatedDiseases" class="link-options" tabindex="0" role="region" aria-label="Notitie koppelen aan een ziektebeeld"></div><p class="hint">Kies ziektebeelden die bij elkaar horen. De koppeling is bij beide zichtbaar.</p></details><details class="note-list-disclosure" id="diseaseTermDisclosure"><summary>Notitie koppelen aan een <span class="optional-link-word">woord</span> <span id="diseaseTermLinksCount">(0 gekoppeld)</span></summary><div id="diseaseTermLinks" class="link-options" tabindex="0" role="region" aria-label="Notitie koppelen aan een woord"></div><p class="hint">Klik op ‘Bekijk uitleg’ naast een gekoppeld woord.</p></details><div id="termPreview" class="term-preview" hidden><h3 id="termPreviewTitle"></h3><p id="termPreviewMeaning" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><h4 id="termPreviewExtraTitle" hidden>Praktijkvoorbeeld / extra uitleg</h4><p id="termPreviewExtra" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><button type="button" class="btn secondary" id="backToDisease">← Terug naar ziektebeeld</button></div></div><p class="hint">De naam is Nederlands. De uitleg mag in het Nederlands, je thuistaal of beide. Spellingcontrole alleen bij de Nederlandse naam. Per notitie past maximaal één A5-pagina in het geprinte boekje.</p><div class="row" style="margin-top:14px"><button class="btn" id="saveLocalBtn">Lokaal opslaan</button><button class="btn" id="saveDriveBtn" hidden>Opslaan in Google Drive</button><button class="btn secondary" id="cancelBtn">Annuleren</button><button class="btn secondary danger" id="deleteBtn">Verwijderen</button></div><p class="status" id="saveStatus" role="status"></p><p id="editorSyncHint" hidden class="hint" style="margin-top:8px"><span class="sync-star"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true"><path d="M7 18H6a5 5 0 1 1 1.1-9.9A7 7 0 0 1 20 11a3.5 3.5 0 0 1-1 7h-2"/><path d="M12 21V12m-4 4 4-4 4 4"/></svg></span> = nog niet opgeslagen in Google Drive. Ook zonder internet kun je lokaal opslaan.</p></section><div class="footer">Voor persoonlijke studieaantekeningen • Controleer medische informatie altijd <strong>zelf</strong> bij betrouwbare bronnen en volgens de regels van je opleiding of werk. <a href="privacy.html" style="color:inherit">Privacybeleid</a><div style="margin-top:8px">Ontwikkeld door Taalstappen in samenwerking met ChatGPT (OpenAI).</div></div></main><div id="printArea"></div><div id="startGuide" hidden role="dialog" aria-modal="true" aria-label="Welkom bij het ABC Zorgboekje"><div class="guide-card">
 <div id="installWelcome" hidden style="border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px"><div class="install-intro"><img src="./icon-192.png" alt="ABC Zorgboekje-app-icoon" width="65" height="65"><h2 style="margin:0">Jouw ABC Zorgboekje altijd bij de hand!</h2></div><p>Wil je het app-icoon op jouw scherm plaatsen? Dan kun je jouw zorgboekje meteen vanaf jouw mobiel openen.</p><button type="button" class="btn" id="installWelcomeBtn" style="margin-top:0">Ja, plaats het app-icoon</button><p class="hint" style="margin:6px 0 0">Je kunt het app-icoon ook later plaatsen via Instellingen.</p><button type="button" class="btn secondary" id="installLaterBtn">Misschien later</button><p id="installWelcomeHelp" hidden role="status" style="font-size:.9rem"></p><button type="button" class="btn" id="installContinue" hidden>Verder</button></div><div class="guide-step" id="guideStepText">Stap 1 van 3</div><h2 id="guideTitle">Hoe wil je jouw zorgboekje bewaren?</h2>
 <div id="guideOne"><button type="button" class="btn guide-back" id="guideLater" style="text-align:left">A. Alleen lokaal bewaren<span style="display:block;font-weight:400;margin-top:5px">Op jouw eigen telefoon of tablet.</span></button><button type="button" class="btn guide-back" id="guideNext" style="text-align:left">B. Ook bewaren in Google Drive<span style="display:block;font-weight:400;margin-top:5px">Zo kun je jouw zorgboekje op al jouw apparaten bekijken en bewerken.</span><span style="display:block;font-weight:400;font-size:.85em;margin-top:5px">Hiervoor heb je een Google-account nodig.</span></button></div>
 <div id="guideTwo" hidden><p>Taalstappen maakt voor jou een map in jouw Google Drive. In deze map worden jouw aantekeningen bewaard.</p><p>De map heet:</p><p><strong>📁 0-ABC Zorgboekje</strong></p><p><strong>Let op!</strong> Verwijder deze map en het JSON-bestand niet. Dan raak je jouw aantekeningen in Google Drive kwijt.</p><button type="button" class="btn" id="guideConsent">✓ Ik geef toestemming</button><button type="button" class="btn guide-back" id="guideBackTwo">Terug</button></div>
@@ -24,13 +114,236 @@ function normalizeEntry(x){return {id:String(x.id||crypto.randomUUID()),name:Str
 function load(){try{let d=JSON.parse(localStorage.getItem(KEY)||'[]');data=Array.isArray(d)?d.filter(x=>x&&typeof x.name==='string').map(normalizeEntry):[]}catch{data=[]}}
 function persist(upload=false){try{localStorage.setItem(KEY,JSON.stringify(data));$('saveStatus').textContent='Opgeslagen op dit apparaat.';if(upload&&typeof queueCloudSave==='function')queueCloudSave();return true}catch{$('saveStatus').textContent='Opslaan mislukt. Download een back-up.';alert('Opslaan mislukt. Download een back-up en controleer de beschikbare opslagruimte.');return false}}
 function entryType(x){return x.type==='term'?'term':'disease'}
+// A pause is independent of the text and the per-round result. Only explicit pause/resume is durable.
+const PRACTICE_KEY='abc-zorgboekje-practice-v25',PRACTICE_CHECK_KEY='abc-zorgboekje-practice-check-v25';
+function validPractice(records){return Array.isArray(records)&&records.every(p=>p&&typeof p.id==='string'&&p.id&&typeof p.paused==='boolean'&&Number.isSafeInteger(p.at)&&p.at>=0&&typeof p.op==='string'&&p.op)&&new Set(records.map(p=>p.id)).size===records.length;}
+function cleanPractice(records){return records.map(({id,paused,at,op})=>({id,paused,at,op}));}
+let practicePrefs=[];
+try{const p=JSON.parse(localStorage.getItem(PRACTICE_KEY)||'[]');if(validPractice(p))practicePrefs=cleanPractice(p);}catch{}
+function comparePractice(a,b){if(!a)return b?-1:0;if(!b)return 1;return a.at===b.at?(a.op===b.op?0:a.op>b.op?1:-1):a.at>b.at?1:-1;}
+function mergePractice(a,b){
+ const map=new Map(a.map(p=>[p.id,p]));
+ for(const p of b)if(comparePractice(p,map.get(p.id))>0)map.set(p.id,p);
+ return [...map.values()];
+}
+function practiceOf(entries){return Array.isArray(entries?.practice)?entries.practice:[];}
+function practiceRecord(id){return practicePrefs.find(p=>p.id===id);}
+function isPracticePaused(id){return !!practiceRecord(id)?.paused;}
+function persistPractice(records){localStorage.setItem(PRACTICE_KEY,JSON.stringify(records));practicePrefs=records;}
+function setPracticePaused(id,paused){
+ if(!data.some(x=>x.id===id))return false;
+ try{
+  const prev=practiceRecord(id);
+  persistPractice(mergePractice(practicePrefs,[{id,paused,at:Math.max(Date.now(),(prev?.at||0)+1),op:crypto.randomUUID()}]));
+  $('practiceError').hidden=true;return true;
+ }catch{$('practiceError').textContent='Oefenkeuze opslaan lukt niet. Probeer opnieuw.';$('practiceError').hidden=false;return false;}
+}
+function copyPracticeId(id,newId){if(id===newId)return;const p=practiceRecord(id);if(p)try{persistPractice(mergePractice(practicePrefs,[{...p,id:newId}]))}catch{}}
+function rememberCloudPractice(remote){
+ cloudPractice=practiceOf(remote);
+ const merged=mergePractice(practicePrefs,cloudPractice);
+ try{persistPractice(merged);}catch{practicePrefs=merged;}
+ try{localStorage.setItem(PRACTICE_CHECK_KEY,JSON.stringify({folder:visibleFolderId,records:cloudPractice}));}catch{}
+}
+function practiceChanges(remote,records){
+ const active=new Set(remote.map(x=>x.id));const saved=new Map(records.map(p=>[p.id,p]));
+ const localIds=new Set(data.map(x=>x.id));
+ return practicePrefs.filter(p=>active.has(p.id)&&localIds.has(p.id)&&comparePractice(p,saved.get(p.id))>0);
+}
+function practiceNeedsSync(){
+ if(!wantsDrive())return false;
+ if(googleToken&&cloudReady&&cloudBaseline!==null)return practiceChanges(JSON.parse(cloudBaseline),cloudPractice).length>0;
+ const remote=lastDriveCheck();if(!Array.isArray(remote))return false;
+ let records=[];try{const c=JSON.parse(localStorage.getItem(PRACTICE_CHECK_KEY)||'null');if(c?.folder===currentTrashFolder()&&validPractice(c.records))records=c.records;}catch{}
+ return practiceChanges(remote,records).length>0;
+}
+function practiceWorkNeeded(){return !!(googleToken&&cloudReady&&visibleReady&&practiceNeedsSync());}
+function planPracticeSync(book){
+ const keep=new Set([...book.map(x=>x.id),...trashOf(book).map(t=>t.id)]);
+ const changes=practiceChanges(book,practiceOf(book));
+ return withDeleted(book.map(x=>x),deletedOf(book),trashOf(book),mergePractice(practiceOf(book),changes).filter(p=>keep.has(p.id)));
+}
+function practiceChanged(){renderPractice();storageUI();if(practiceWorkNeeded())void processTrashSync();}
+let practiceType=null,practiceQueue=[],practiceMastered=new Set(),practiceSkipped=new Set(),practiceRevealed=false,practiceCurrent=null;
+function practiceWords(type){return data.filter(x=>entryType(x)===type&&!isPracticePaused(x.id)&&((x.features||'').trim()||(x.tips||'').trim()));}
+function shuffledPracticeIds(words){
+ const ids=words.map(x=>x.id);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+ return ids;
+}
+function practiceText(id,value){if($(id).textContent!==value)$(id).textContent=value;}
+function practiceButton(type){return type==='disease'?'diseasePracticeToggle':'practiceToggle';}
+function renderPausedPractice(){
+ const items=data.filter(x=>isPracticePaused(x.id)).sort((a,b)=>a.name.localeCompare(b.name,'nl'));
+ practiceText('pausedPracticeCount','('+items.length+')');
+ const content=items.length?items.map(x=>'<div class="entry"><div><strong>'+safe(x.name)+'</strong><div class="pill">'+(entryType(x)==='term'?'Medisch woord':'Ziektebeeld')+'</div></div><button type="button" class="btn secondary" data-practice-resume="'+safe(x.id)+'" style="padding:8px 10px;font-weight:400;flex-shrink:0">Hervatten</button></div>').join(''):'<p class="hint">Geen gepauzeerde notities.</p>';
+ if($('pausedPracticeList').dataset.content!==content){$('pausedPracticeList').innerHTML=content;$('pausedPracticeList').dataset.content=content;}
+ const pending=practiceNeedsSync();
+ $('practiceSyncStatus').hidden=!pending;practiceText('practiceSyncStatus','Oefenkeuze nog niet gesynchroniseerd met Google Drive.');
+}
+function renderPractice(){
+ practiceText('practiceCount','('+practiceWords('term').length+')');
+ practiceText('diseasePracticeCount','('+practiceWords('disease').length+')');
+ renderPausedPractice();
+ if($('practicePanel').hidden||!practiceType)return;
+ const disease=practiceType==='disease',words=practiceWords(practiceType),byId=new Map(words.map(x=>[x.id,x]));
+ const existing=new Set(data.filter(x=>entryType(x)===practiceType).map(x=>x.id));
+ practiceQueue=practiceQueue.filter(id=>byId.has(id));
+ practiceMastered=new Set([...practiceMastered].filter(id=>byId.has(id)));
+ practiceSkipped=new Set([...practiceSkipped].filter(id=>existing.has(id)));
+ const active=byId.get(practiceQueue[0]),total=practiceQueue.length+practiceMastered.size+practiceSkipped.size;
+ if((active?.id||null)!==practiceCurrent){practiceCurrent=active?.id||null;practiceRevealed=false;}
+ practiceText('practiceTitle',disease?'Ziektebeelden oefenen':'Woordenschat oefenen');
+ practiceText('practiceKnown',disease?'✓ Ik ken dit ziektebeeld':'✓ Ik ken dit woord');
+ practiceText('practiceExplanationLabel',disease?'Kenmerken / mijn uitleg':'Mijn uitleg');
+ practiceText('practiceExtraLabel',disease?'Tips en adviezen':'Praktijkvoorbeeld / extra uitleg');
+ const pausedType=data.some(x=>entryType(x)===practiceType&&isPracticePaused(x.id));
+ practiceText('practiceEmpty',pausedType?'Geen notities om te oefenen. Je kunt notities hervatten bij Gepauzeerde notities.':disease?'Voeg eerst een ziektebeeld met jouw eigen uitleg toe.':'Voeg eerst een medisch woord met jouw eigen uitleg toe.');
+ $('practiceEmpty').hidden=!!total||!!words.length;
+ $('practiceRound').hidden=!active;
+ $('practiceResult').hidden=!!active||(!total&&!words.length);
+ const noun=n=>disease?(n===1?'ziektebeeld':'ziektebeelden'):(n===1?'woord':'woorden');
+ if(!active){
+  practiceText('practiceWord','');practiceText('practiceExplanation','');practiceText('practiceExtraText','');
+  const msg=total?'Goed gedaan! Oefenronde klaar. '+practiceMastered.size+' '+noun(practiceMastered.size)+' ken je.'+(practiceSkipped.size?' '+practiceSkipped.size+' gepauzeerd.':''):'Start een nieuwe oefenronde.';
+  practiceText('practiceResultText',msg);$('practiceRestart').hidden=!words.length;return;
+ }
+ practiceText('practiceProgress',practiceMastered.size+' van '+total+' '+noun(total)+' ken je.'+(practiceSkipped.size?' '+practiceSkipped.size+' gepauzeerd.':''));
+ practiceText('practiceWord',active.name);
+ $('practiceAnswer').hidden=!practiceRevealed;
+ $('practiceChoices').hidden=!practiceRevealed;
+ $('practiceReveal').textContent=practiceRevealed?'Verberg uitleg':'Bekijk mijn uitleg';
+ $('practiceReveal').setAttribute('aria-expanded',String(practiceRevealed));
+ $('practiceExplanationBlock').hidden=!(active.features||'').trim();
+ $('practiceExtraBlock').hidden=!(active.tips||'').trim();
+ practiceText('practiceExplanation',practiceRevealed?active.features||'':'');
+ practiceText('practiceExtraText',practiceRevealed?active.tips||'':'');
+}
+function startPractice(type){
+ practiceType=type;
+ practiceQueue=shuffledPracticeIds(practiceWords(type));practiceMastered=new Set();practiceSkipped=new Set();practiceRevealed=false;practiceCurrent=null;
+ $('practicePanel').hidden=false;$('practiceToggle').setAttribute('aria-expanded',String(type==='term'));$('diseasePracticeToggle').setAttribute('aria-expanded',String(type==='disease'));renderPractice();
+ if(practiceQueue.length)$('practiceWord').focus({preventScroll:true});
+}
+function closePractice(){
+ $('practicePanel').hidden=true;$('practiceToggle').setAttribute('aria-expanded','false');$('diseasePracticeToggle').setAttribute('aria-expanded','false');
+ practiceType=null;practiceQueue=[];practiceMastered.clear();practiceSkipped.clear();practiceRevealed=false;practiceCurrent=null;
+ practiceText('practiceWord','');practiceText('practiceExplanation','');practiceText('practiceExtraText','');
+}
+function advancePractice(action){
+ if($('practicePanel').hidden||!practiceRevealed||!practiceQueue.length)return;
+ const id=practiceQueue[0];
+ if(action==='pause'&&!setPracticePaused(id,true))return;
+ practiceQueue.shift();
+ if(action==='known')practiceMastered.add(id);else if(action==='pause')practiceSkipped.add(id);else practiceQueue.push(id);
+ practiceRevealed=false;practiceCurrent=null;renderPractice();
+ if(action==='pause')practiceChanged();
+ if(practiceQueue.length)$('practiceWord').focus({preventScroll:true});else if(!$('practiceRestart').hidden)$('practiceRestart').focus({preventScroll:true});else $('practiceClose').focus({preventScroll:true});
+}
+function togglePractice(type){if(!$('practicePanel').hidden&&practiceType===type)closePractice();else startPractice(type);}
+$('practiceToggle').onclick=()=>togglePractice('term');
+$('diseasePracticeToggle').onclick=()=>togglePractice('disease');
+$('practiceReveal').onclick=()=>{practiceRevealed=!practiceRevealed;renderPractice();};
+$('practiceKnown').onclick=()=>advancePractice('known');
+$('practiceAgain').onclick=()=>advancePractice('again');
+$('practicePause').onclick=()=>advancePractice('pause');
+$('practiceRestart').onclick=()=>startPractice(practiceType);
+$('practiceClose').onclick=()=>{const id=practiceButton(practiceType);closePractice();$(id).focus();};
+$('pausedPracticeList').addEventListener('click',e=>{const b=e.target.closest('[data-practice-resume]');if(!b)return;if(setPracticePaused(b.dataset.practiceResume,false))practiceChanged();});
+let bulkMode=false, bulkIds=new Set();
+let deleteBusy=false;
+const TRASH_KEY='abc-zorgboekje-trash-v20',TRASH_DAYS=10*24*60*60*1000;
+let trashState={local:[],pending:[]};
+try{const t=JSON.parse(localStorage.getItem(TRASH_KEY)||'null');if(t&&Array.isArray(t.local)&&Array.isArray(t.pending))trashState=t;}catch{}
+function currentTrashFolder(){return visibleFolderId||localStorage.getItem('abc-zorgboekje-visible-folder-v15')||null;}
+function pendingTrash(){const folder=currentTrashFolder();return folder?trashState.pending.filter(p=>p.folder===folder&&!data.some(x=>x.id===p.id)):[];}
+function saveTrashState(next){localStorage.setItem(TRASH_KEY,JSON.stringify(next));trashState=next;}
+function trashExpired(item,now=Date.now()){return now-item.deletedAt>=TRASH_DAYS;}
+function pruneLocalTrash(){
+ const protectedIds=new Set(trashState.pending.map(p=>p.id));
+ const local=trashState.local.filter(x=>!trashExpired(x)||protectedIds.has(x.id));
+ if(local.length!==trashState.local.length)try{saveTrashState({...trashState,local});}catch{}
+}
+function wantsDrive(){const c=localStorage.getItem('abc-zorgboekje-storage-choice-v18');return c==='drive'||(!c&&!!localStorage.getItem('abc-zorgboekje-visible-folder-v15'));}
+// Selection is deliberately separate from dirtyIds: unchecking does not change note data.
+const pendingExcluded=new Set();
+let conflictReview=null;
+let pendingChoices=[];
+function updatePendingButton(){
+ const count=pendingChoices.filter(x=>!pendingExcluded.has(x.id)).length;
+ const picking=pendingChoices.length>0&&($('pendingNotePicker').open||count!==pendingChoices.length);
+ $('syncNowBtn').textContent=picking?(count===0?'Selecteer notities':count===1?'Synchroniseer 1 notitie':'Synchroniseer '+count+' notities'):!googleToken&&!pendingChoices.length&&!pendingTrash().length?'Verbinden met Google':'Nu synchroniseren met Google';
+ const writing=cloudSaving||selectedSaveQueue.length>0;
+ if(writing)$('syncNowBtn').textContent='Synchroniseren…';
+ $('syncNowBtn').disabled=(googleBusy&&!backgroundRead)||writing||(pendingChoices.length>0&&count===0);
+}
+function renderPendingChoices(drive,remote,checked){
+ const currentIds=new Set(data.map(x=>x.id));
+ for(const id of pendingExcluded){
+  if(!currentIds.has(id)||(checked&&Array.isArray(remote)&&data.some(x=>x.id===id&&remote.some(y=>entryMatches(x,y)))))pendingExcluded.delete(id);
+ }
+ pendingChoices=drive?data.filter(x=>checked?!(remote||[]).some(y=>entryMatches(x,y)):dirtyIds.has(x.id)).sort((a,b)=>a.name.localeCompare(b.name,'nl')):[];
+ $('pendingNotePicker').hidden=!pendingChoices.length;
+ if(!pendingChoices.length&&checked)$('pendingNotePicker').open=false;
+ $('pendingNoteOptions').innerHTML=pendingChoices.map(x=>'<label><input type="checkbox" data-pending-id="'+safe(x.id)+'" '+(pendingExcluded.has(x.id)?'':'checked')+' '+(googleBusy||cloudSaving?'disabled':'')+'><span>'+safe(x.name)+'</span></label>').join('');
+ updatePendingButton();
+}
+function manualSelection(){
+ if(!pendingExcluded.size)return null;
+ return pendingChoices.filter(x=>!pendingExcluded.has(x.id)).map(x=>x.id);
+}
+$('pendingNotePicker').addEventListener('toggle',updatePendingButton);
+$('pendingNoteOptions').addEventListener('change',e=>{
+ const checkbox=e.target.closest('[data-pending-id]');
+ if(!checkbox||!pendingChoices.some(x=>x.id===checkbox.dataset.pendingId))return;
+ if(checkbox.checked)pendingExcluded.delete(checkbox.dataset.pendingId);else pendingExcluded.add(checkbox.dataset.pendingId);
+ updatePendingButton();
+});
+function storageUI(){
+ const drive=wantsDrive(),connected=!!googleToken,n=data.length;
+ const countText=n=>n+' '+(n===1?'notitie':'notities');
+ $('totalCount').textContent='Totaal: '+countText(n);
+ $('localStorageLabel').textContent=n+'× lokaal opgeslagen';
+ $('localStorageLabel').hidden=false;
+ const remote=connected&&cloudBaseline!==null?JSON.parse(cloudBaseline):!connected?lastDriveCheck():null;
+ const checked=Array.isArray(remote)||(connected&&visibleReady&&cloudReady&&cloudBaseline===null);
+ const matches=Array.isArray(remote)?data.filter(x=>remote.some(y=>entryMatches(x,y))).length:0;
+ const remoteCount=Array.isArray(remote)?remote.length:0;
+ const deletionCount=pendingTrash().length;
+ const allEqual=drive&&checked&&!deletionCount&&!localPending&&matches===n&&remoteCount===n&&(!connected||cloudReady);
+ $('syncHeadline').hidden=!allEqual;
+ $('syncHeadline').textContent=connected?'✓ Alle notities gesynchroniseerd':'✓ Alle notities eerder gesynchroniseerd';
+ // Read-only checks continue automatically while the connection is active.
+ // Keep a way to reconnect when the previous cloud state is no longer live.
+ $('syncNowBtn').hidden=drive&&connected&&cloudReady&&checked&&matches===n&&remoteCount===n&&!deletionCount&&!practiceNeedsSync()&&!cloudSaving&&!selectedSaveQueue.length;
+ const earlier=$('earlierSyncCount');
+ earlier.hidden=!drive||!checked;
+ earlier.textContent=remoteCount+'× Google Drive'+(!connected?' (laatst gecontroleerd)':'');
+ const pending=checked?n-matches:0;
+ $('pendingCount').hidden=!drive||!pending;
+ $('pendingCount').textContent=countText(pending)+' nog niet gesynchroniseerd met Google Drive.';
+ $('pendingCount').style.color='#32CD32';
+ $('pendingCount').style.fontWeight='400';
+ $('pendingCount').style.textShadow='none';
+ const removedHere=Array.isArray(remote)?remote.filter(x=>!data.some(y=>y.id===x.id)).length:0;
+ $('localRemovedCount').hidden=!drive||!deletionCount;
+ $('localRemovedCount').textContent=deletionCount+' '+(deletionCount===1?'verwijdering':'verwijderingen')+' nog niet gesynchroniseerd.';
+ $('localRemovedCount').style.color='#32CD32';
+ $('driveConnectionLabel').hidden=!drive||(connected&&checked&&cloudReady);
+ $('driveConnectionLabel').textContent=!connected?'Google Drive niet verbonden.':!cloudReady&&checked?'Google Drive: controle nodig.':'Google Drive wordt gecontroleerd.';
+ $('saveLocalBtn').textContent=drive?'Lokaal opslaan':'Opslaan';$('saveDriveBtn').hidden=!drive;$('editorSyncHint').hidden=true;$('unsyncedLegend').hidden=!drive;renderPendingChoices(drive,remote,checked);renderConflictChoices();renderTrash();renderPractice();
+}
+
 function render(){
  $('alphabet').innerHTML=letters.map(l=>`<button type="button" class="${selected===l?'active':''}" data-letter="${l}" aria-label="Letter ${l}">${l}</button>`).join('');
  $('sectionTitle').textContent=selected?'Letter '+selected:'Alle notities';
  let q=$('search').value.toLocaleLowerCase('nl'),f=$('filterType').value;
  let items=data.filter(x=>(!selected||x.name.toLocaleUpperCase('nl').startsWith(selected))&&x.name.toLocaleLowerCase('nl').includes(q)&&(f==='all'||entryType(x)===f)).sort((a,b)=>a.name.localeCompare(b.name,'nl'));
- $('entries').innerHTML=items.length?items.map(x=>`<div class="entry"><button data-id="${safe(x.id)}">${safe(x.name)}${dirtyIds.has(x.id)?' <span class="sync-star" title="Nog niet in Google Drive">★</span>':''}</button><span class="pill">Bekijk / bewerk</span></div>`).join(''):'<p class="hint">Geen notities gevonden. Tik op + Nieuw om te beginnen.</p>';
- $('unsyncedLegend').hidden=dirtyIds.size===0;
+ $('notesListCount').textContent='('+items.length+')';
+ const listScroll=$('entries').scrollTop;
+ $('entries').innerHTML=items.length?items.map(x=>bulkMode?`<div class="entry"><label class="bulk-label"><input class="bulk-check" type="checkbox" data-select-id="${safe(x.id)}" ${bulkIds.has(x.id)?'checked':''}> ${safe(x.name)}</label><span class="pill">${entryType(x)==='term'?'Medisch woord':'Ziektebeeld'}</span></div>`:`<div class="entry"><button data-id="${safe(x.id)}">${safe(x.name)}${wantsDrive()&&dirtyIds.has(x.id)?' <span class="sync-star" title="Nog niet in Google Drive"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true"><path d="M7 18H6a5 5 0 1 1 1.1-9.9A7 7 0 0 1 20 11a3.5 3.5 0 0 1-1 7h-2"/><path d="M12 21V12m-4 4 4-4 4 4"/></svg></span>':''}</button><span class="pill">Bekijk / bewerk</span></div>`).join(''):'<p class="hint">Geen notities gevonden. Tik op + Nieuw om te beginnen.</p>';
+ $('entries').scrollTop=listScroll;
+ storageUI();$('selectBtn').hidden=!data.length&&!bulkMode;$('selectBtn').textContent=bulkMode?'Stop met selecteren':'Selecteren om te verwijderen';$('bulkTools').hidden=!bulkMode;$('bulkCount').textContent=bulkIds.size+' geselecteerd';$('bulkDelete').disabled=!bulkIds.size;
 }
 function showTermPreview(id){const x=data.find(y=>y.id===id);if(!x)return; $('termPreviewTitle').textContent=x.name;$('termPreviewExtraTitle').textContent=entryType(x)==='disease'?'Tips en adviezen':'Praktijkvoorbeeld / extra uitleg';$('termPreviewMeaning').textContent=x.features||'Nog geen uitleg toegevoegd.';$('termPreviewExtra').textContent=x.tips||'';$('termPreviewExtraTitle').hidden=!x.tips;$('termPreviewExtra').hidden=!x.tips;$('termPreview').hidden=false;$('termPreview').scrollIntoView({behavior:'smooth',block:'nearest'})}
 $('diseaseTermLinks').addEventListener('click',e=>{const b=e.target.closest('[data-view-term]');if(b){e.preventDefault();showTermPreview(b.dataset.viewTerm)}});
@@ -38,23 +351,33 @@ $('relatedDiseases').addEventListener('click',e=>{const b=e.target.closest('[dat
 $('backToDisease').onclick=()=>{$('termPreview').hidden=true;$('diseaseLinks').scrollIntoView({behavior:'smooth',block:'nearest'})};
 function linkCheckboxes(container,items,checked){$(container).innerHTML=items.length?items.sort((a,b)=>a.name.localeCompare(b.name,'nl')).map(x=>`<label><input type="checkbox" value="${safe(x.id)}" ${checked.includes(x.id)?'checked':''}>${safe(x.name)}${container==='diseaseTermLinks'?` <button type="button" class="term-view-btn" data-view-term="${safe(x.id)}" aria-label="Bekijk uitleg van ${safe(x.name)}">Bekijk uitleg</button>`:container==='relatedDiseases'?` <button type="button" class="term-view-btn" data-view-disease="${safe(x.id)}" aria-label="Bekijk uitleg van ${safe(x.name)}">Bekijk uitleg</button>`:''}</label>`).join(''):'<p>Er zijn nog geen passende notities. Voeg deze eerst toe.</p>'}
 function selectedLinks(id){return [...$(id).querySelectorAll('input:checked')].map(x=>x.value)}
+function updateLinkCount(id){$(id+'Count').textContent='('+selectedLinks(id).length+' gekoppeld)';}
+const linkListIds=['termDiseaseLinks','relatedDiseases','diseaseTermLinks'];
+const linkDisclosureIds=['termDiseaseDisclosure','relatedDiseaseDisclosure','diseaseTermDisclosure'];
+function closeLinkDisclosures(){for(const id of linkDisclosureIds)$(id).open=false;}
+for(const id of linkListIds)$(id).addEventListener('change',()=>updateLinkCount(id));
+function openNoteList(){const list=$('notesDisclosure');list.open=true;$('entries').scrollTop=0;}
 function updateType(){let term=$('entryType').value==='term';$('nameLabel').textContent=term?'Medisch woord (Nederlands)':'Naam ziektebeeld (Nederlands)';$('disease').placeholder=term?'Bijv. oedeem':'Bijv. dementie';$('featuresLabel').innerHTML=(term?'Mijn uitleg':'Kenmerken / mijn uitleg')+' <span class="spell-hint">(geen spellingcontrole)</span>';$('tipsLabel').innerHTML=(term?'Praktijkvoorbeeld / extra uitleg':'Tips en adviezen')+' <span class="spell-hint">(geen spellingcontrole)</span>';$('termLinks').hidden=!term;$('diseaseLinks').hidden=term;
  if(term){let x=data.find(x=>x.id===editing);linkCheckboxes('termDiseaseLinks',data.filter(y=>entryType(y)==='disease'),x?.relatedIds||[])}
- else{linkCheckboxes('diseaseTermLinks',data.filter(y=>entryType(y)==='term'),data.filter(y=>entryType(y)==='term'&&y.relatedIds?.includes(editing)).map(y=>y.id));let current=data.find(y=>y.id===editing);linkCheckboxes('relatedDiseases',data.filter(y=>entryType(y)==='disease'&&y.id!==editing),current?.diseaseIds||[])}}
-function edit(id){$('termPreview').hidden=true;editing=id;let x=data.find(x=>x.id===id);$('entryType').value=x?.type==='term'?'term':'disease';$('disease').value=x?.name||'';$('features').value=x?.features||'';$('tips').value=x?.tips||'';$('editTitle').textContent=x?'Notitie bewerken':'Nieuwe notitie';$('deleteBtn').classList.toggle('hidden',!x);updateType();$('editor').classList.remove('hidden');$('editor').scrollIntoView({behavior:'smooth',block:'start'});$('disease').focus();updateCounts()}
+ else{linkCheckboxes('diseaseTermLinks',data.filter(y=>entryType(y)==='term'),data.filter(y=>entryType(y)==='term'&&y.relatedIds?.includes(editing)).map(y=>y.id));let current=data.find(y=>y.id===editing);linkCheckboxes('relatedDiseases',data.filter(y=>entryType(y)==='disease'&&y.id!==editing),current?.diseaseIds||[])}
+ for(const id of linkListIds)updateLinkCount(id);}
+function edit(id){if(deleteBusy)return;closePractice();closeLinkDisclosures();$('termPreview').hidden=true;editing=id;let x=data.find(x=>x.id===id);$('entryType').value=x?.type==='term'?'term':'disease';$('disease').value=x?.name||'';$('features').value=x?.features||'';$('tips').value=x?.tips||'';$('editTitle').textContent=x?'Notitie bewerken':'Nieuwe notitie';$('deleteBtn').classList.add('hidden');updateType();$('editor').classList.remove('hidden');$('editor').scrollIntoView({behavior:'smooth',block:'start'});$('disease').focus();updateCounts()}
 function closeEdit(){$('termPreview').hidden=true;$('editor').classList.add('hidden');editing=null}
 function setOptions(){let o={theme:$('theme').value,font:$('font').value,size:$('size').value};document.body.classList.toggle('dark',o.theme==='dark');document.documentElement.style.fontSize=o.size+'px';document.documentElement.style.fontFamily=o.font==='arial'?'Arial,sans-serif':o.font==='georgia'?'Georgia,serif':'system-ui,-apple-system,Segoe UI,sans-serif';localStorage.setItem(OPT,JSON.stringify(o))}
 function updateCounts(){for(const id of ['features','tips']){const n=$(id).value.length;$(id+'Count').textContent=n+' / 420 tekens';$(id+'Count').classList.toggle('over',n>420)}}
-['features','tips'].forEach(id=>$(id).addEventListener('input',updateCounts));$('entryType').addEventListener('change',updateType);
-load();try{let o=JSON.parse(localStorage.getItem(OPT)||'{}');$('theme').value=o.theme||'light';$('font').value=o.font||'system';$('size').value=o.size||'16'}catch{}setOptions();render();
-$('alphabet').addEventListener('click',e=>{let b=e.target.closest('[data-letter]');if(!b)return;selected=selected===b.dataset.letter?'':b.dataset.letter;$('search').value='';render()});
+['features','tips'].forEach(id=>$(id).addEventListener('input',updateCounts));$('entryType').addEventListener('change',()=>{closeLinkDisclosures();$('termPreview').hidden=true;updateType();});
+load();try{let o=JSON.parse(localStorage.getItem(OPT)||'{}');$('theme').value=o.theme||'light';$('font').value=o.font||'system';$('size').value=o.size||'16'}catch{}setOptions();
+$('alphabet').addEventListener('click',e=>{let b=e.target.closest('[data-letter]');if(!b)return;selected=selected===b.dataset.letter?'':b.dataset.letter;$('search').value='';openNoteList();render()});
+$('selectBtn').onclick=()=>{if(deleteBusy)return;hideDeleteChoice();bulkMode=!bulkMode;bulkIds.clear();closeEdit();if(bulkMode)openNoteList();render()};
+$('entries').addEventListener('change',e=>{const b=e.target.closest('[data-select-id]');if(!b)return;if(deleteBusy){render();return;}hideDeleteChoice();if(b.checked)bulkIds.add(b.dataset.selectId);else bulkIds.delete(b.dataset.selectId);$('bulkCount').textContent=bulkIds.size+' geselecteerd';$('bulkDelete').disabled=!bulkIds.size});
+$('bulkDelete').onclick=()=>beginDelete([...bulkIds]);
 $('entries').addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(b)edit(b.dataset.id)});
-$('search').addEventListener('input',()=>{selected='';render()});$('filterType').addEventListener('change',render);$('newBtn').onclick=()=>edit(null);$('cancelBtn').onclick=closeEdit;$('editorHomeBtn').onclick=()=>{closeEdit();$('settings').hidden=true;selected='';$('search').value='';render();window.scrollTo({top:0,behavior:'smooth'})};
+$('search').addEventListener('input',()=>{selected='';openNoteList();render()});$('filterType').addEventListener('change',()=>{openNoteList();render()});$('newBtn').onclick=()=>edit(null);$('cancelBtn').onclick=closeEdit;$('editorHomeBtn').onclick=()=>{closeEdit();$('settings').hidden=true;selected='';$('search').value='';render();window.scrollTo({top:0,behavior:'smooth'})};
 function validateEntry(){let name=$('disease').value.trim();if(!name){alert('Vul het Nederlandse hoofdwoord of de naam van het ziektebeeld in.');$('disease').focus();return null}if($('features').value.length>420||$('tips').value.length>420){alert('Maak je tekst korter. Maximaal 420 tekens per onderdeel.');return null}
  let type=$('entryType').value;let duplicate=data.find(x=>x.id!==editing&&entryType(x)===type&&x.name.trim().toLocaleLowerCase('nl')===name.toLocaleLowerCase('nl'));if(duplicate){alert('Dit '+(type==='term'?'woord':'ziektebeeld')+' bestaat al. Open de bestaande notitie om dubbele invoer te voorkomen.');return null}
  return {id:editing||crypto.randomUUID(),name,type,features:$('features').value.trim(),tips:$('tips').value.trim(),relatedIds:type==='term'?selectedLinks('termDiseaseLinks'):[],diseaseIds:type==='disease'?selectedLinks('relatedDiseases'):[]}}
-function saveEntry(toDrive){const obj=validateEntry();if(!obj)return;
- if(toDrive){if(!googleToken||!cloudReady){alert('Google Drive is nog niet verbonden. Open Instellingen om verbinding te maken, of kies Lokaal opslaan.');return}if(cloudSaving){alert('Google Drive is nog bezig met opslaan. Probeer zo opnieuw.');return}if(localPending&&dirtyIds.size&&!confirm('Er zijn notities die je eerder alleen lokaal hebt opgeslagen. Google Drive bewaart het HELE boekje. Wil je die nu ook synchroniseren?'))return}
+function saveEntry(toDrive){if(deleteBusy)return;const obj=validateEntry();if(!obj)return;
+
  let previous=data.map(x=>({...x,relatedIds:[...(x.relatedIds||[])],diseaseIds:[...(x.diseaseIds||[])]}));let changed=new Set([obj.id]);
  if(editing)data=data.map(x=>x.id===editing?obj:x);else data.push(obj);
  if(obj.type==='disease'){
@@ -67,12 +390,13 @@ function saveEntry(toDrive){const obj=validateEntry();if(!obj)return;
   data=data.map(x=>{if(x.type!=='term'||!x.relatedIds?.includes(obj.id))return x;changed.add(x.id);return {...x,relatedIds:x.relatedIds.filter(id=>id!==obj.id)}})
  }
  if(!persist(false)){data=previous;return}
- changed.forEach(id=>dirtyIds.add(id));saveDirtyIds();markLocalPending();selected='';$('search').value='';render();closeEdit();if(toDrive){queueCloudSave();cloudStatus('Op dit apparaat opgeslagen. Google Drive bijwerken…')}else cloudStatus('Lokaal opgeslagen. ★ betekent: nog niet in Google Drive.')}
+ changed.forEach(id=>dirtyIds.add(id));saveDirtyIds();markLocalPending();selected='';$('search').value='';render();closeEdit();$('settings').hidden=true;window.scrollTo({top:0,behavior:'smooth'});if(toDrive&&googleToken&&cloudReady){queueCloudSave(data.filter(x=>changed.has(x.id)))}else cloudStatus(wantsDrive()?'Lokaal bewaard. Google Drive nog bijwerken.':'Opgeslagen op dit apparaat.')}
+
 $('saveLocalBtn').onclick=()=>saveEntry(false);$('saveDriveBtn').onclick=()=>saveEntry(true);
-$('deleteBtn').onclick=()=>{if(!editing||!confirm('Deze notitie lokaal verwijderen? Google Drive wordt niet automatisch bijgewerkt.'))return;let old=data;data=data.filter(x=>x.id!==editing).map(x=>{let updated={...x};if(x.type==='term'&&x.relatedIds?.includes(editing))updated.relatedIds=x.relatedIds.filter(id=>id!==editing);if(x.type==='disease'&&x.diseaseIds?.includes(editing))updated.diseaseIds=x.diseaseIds.filter(id=>id!==editing);return updated});if(!persist()){data=old;return}data.filter(x=>old.find(y=>y.id===x.id)?.relatedIds?.includes(editing)||old.find(y=>y.id===x.id)?.diseaseIds?.includes(editing)).forEach(x=>dirtyIds.add(x.id));dirtyIds.delete(editing);saveDirtyIds();markLocalPending();render();closeEdit();cloudStatus('Lokaal verwijderd. Google Drive is niet bijgewerkt.')};
+$('deleteBtn').onclick=()=>{if(editing)beginDelete([editing]);};
 $('settingsBtn').onclick=()=>{$('settings').hidden=!$('settings').hidden;if(!$('settings').hidden)$('settings').scrollIntoView({behavior:'smooth',block:'start'})};$('homeBtn').onclick=()=>{$('settings').hidden=true;window.scrollTo({top:0,behavior:'smooth'})};['theme','font','size'].forEach(id=>$(id).addEventListener('change',setOptions));
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'ABC Zorgboekje',version:27,entries:data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mijn-abc-zorgboekje.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.entries)||!obj.entries.every(x=>x&&typeof x.name==='string'))throw Error();if(!confirm('De huidige notities vervangen door de back-up?'))return;let next=obj.entries.map(normalizeEntry);let previous=data;data=next;if(!persist()){data=previous;return}dirtyIds=new Set(data.map(x=>x.id));saveDirtyIds();markLocalPending();cloudReady=false;selected='';render();alert('Back-up geopend. De notities zijn lokaal opgeslagen.')}catch{alert('Dit bestand is geen geldige back-up.')}finally{e.target.value=''}};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'ABC Zorgboekje',version:27,entries:data,practice:practicePrefs.filter(p=>data.some(x=>x.id===p.id))},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mijn-abc-zorgboekje.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{if(deleteBusy){e.target.value='';return;}let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(deleteBusy)return;if(!Array.isArray(obj.entries)||!obj.entries.every(x=>x&&typeof x.name==='string')||(obj.practice!==undefined&&!validPractice(obj.practice)))throw Error();if(!confirm('De huidige notities vervangen door de back-up?'))return;let next=obj.entries.map(normalizeEntry);let previous=data;data=next;if(!persist()){data=previous;return}if(obj.practice)try{persistPractice(mergePractice(practicePrefs,cleanPractice(obj.practice).filter(p=>data.some(x=>x.id===p.id))))}catch{}dirtyIds=new Set(data.map(x=>x.id));saveDirtyIds();markLocalPending();cloudReady=false;selected='';render();alert('Back-up geopend. De notities zijn lokaal opgeslagen.')}catch{alert('Dit bestand is geen geldige back-up.')}finally{e.target.value=''}};
 // Booklet imposition: each physical landscape A4 sheet has two A5 pages per side.
 // Page 1 front cover; final page back cover. For duplex short-edge flip:
 // front: [last, first], back: [second, second-last].
@@ -110,8 +434,44 @@ const VISIBLE_FOLDER='0-ABC Zorgboekje',VISIBLE_FOLDER_KEY='abc-zorgboekje-visib
 let visibleFolderId=localStorage.getItem(VISIBLE_FOLDER_KEY)||null,visibleFileId=null,visibleReady=false;
 const CLOUD_FILE='2-abc-zorgboekje-niet-bewerken.json', LEGACY_FILE='abc-zorgboekje.json', PREVIOUS_FILE='3-abc-zorgboekje-niet-bewerken.json';
  let cloudBaseline=null;
-let googleToken='',googleTokenClient=null,googleBusy=false,cloudReady=false;
+let cloudDeletedIds=[],cloudTrash=[],cloudPractice=[];
+const LAST_CHECK_KEY='abc-zorgboekje-last-drive-check-v9';
+const SAFE_SYNC_KEY='abc-zorgboekje-safe-sync-base-v12';
+// Unlike the display cache, this is updated only when writes are verified safe.
+function rememberSafeBase(entries){try{localStorage.setItem(SAFE_SYNC_KEY,JSON.stringify({folder:visibleFolderId,entries,deletedIds:cloudDeletedIds}));}catch{}}
+function getSafeDeleted(){try{const base=JSON.parse(localStorage.getItem(SAFE_SYNC_KEY)||'null');return base&&base.folder===visibleFolderId&&Array.isArray(base.deletedIds)?base.deletedIds:[];}catch{return []}}
+function getSafeBase(){try{const base=JSON.parse(localStorage.getItem(SAFE_SYNC_KEY)||'null');return base&&base.folder===visibleFolderId&&Array.isArray(base.entries)?base.entries:[];}catch{return []}}
+function rememberDriveCheck(remote){try{localStorage.setItem(LAST_CHECK_KEY,JSON.stringify({folder:visibleFolderId,entries:remote}));}catch{}}
+function forgetDriveCheck(){try{localStorage.removeItem(LAST_CHECK_KEY)}catch{}}
+function lastDriveCheck(){try{const v=JSON.parse(localStorage.getItem(LAST_CHECK_KEY)||'null');return v&&v.folder&&v.folder===localStorage.getItem(VISIBLE_FOLDER_KEY)&&Array.isArray(v.entries)?v.entries:null}catch{return null}}
+
+let googleToken='',googleTokenClient=null,googleBusy=false,cloudReady=false,backgroundRead=false;
+let googleTokenExpiresAt=0,googleExpiryTimer=null;
+function clearGoogleSession(){
+ clearTimeout(googleExpiryTimer);googleExpiryTimer=null;googleTokenExpiresAt=0;
+ googleToken='';cloudReady=false;visibleReady=false;cloudBaseline=null;cloudDeletedIds=[];cloudTrash=[];cloudPractice=[];
+}
+function expireGoogleSession(){
+ if(!googleToken)return;
+ clearGoogleSession();
+ cloudStatus('Je Google-sessie is verlopen. Verbind opnieuw. Jouw notities blijven op dit apparaat.');
+ cloudControls();
+}
+function checkGoogleSession(){
+ if(googleToken&&googleTokenExpiresAt&&Date.now()>=googleTokenExpiresAt)expireGoogleSession();
+}
+function trackGoogleSession(response){
+ clearTimeout(googleExpiryTimer);
+ const seconds=Number(response.expires_in);
+ googleTokenExpiresAt=Number.isFinite(seconds)&&seconds>0?Date.now()+seconds*1000:0;
+ if(googleTokenExpiresAt)googleExpiryTimer=setTimeout(checkGoogleSession,Math.min(seconds*1000,2147483647));
+}
+// A valid access token stays in memory; no token is written to browser storage.
+window.addEventListener('focus',checkGoogleSession);
+window.addEventListener('pageshow',checkGoogleSession);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkGoogleSession();});
 let cloudRevision=0,cloudSavedRevision=0,cloudSaving=false,cloudFileId=null;
+const selectedSaveQueue=[];
 const LOCAL_PENDING_KEY='abc-zorgboekje-cloud-pending-v5';
 let localPending=localStorage.getItem(LOCAL_PENDING_KEY)==='yes';
 const DIRTY_KEY='abc-zorgboekje-niet-gesynchroniseerd-v6';
@@ -119,6 +479,78 @@ dirtyIds=new Set();
 try{const saved=JSON.parse(localStorage.getItem(DIRTY_KEY)||'null');if(Array.isArray(saved))dirtyIds=new Set(saved);else if(localPending)dirtyIds=new Set(data.map(x=>x.id));}catch{if(localPending)dirtyIds=new Set(data.map(x=>x.id))}
 // Vergelijk notities, inclusief woordkoppelingen, met Google Drive.
 function entryMatches(a,b){return a&&b&&a.id===b.id&&a.name===b.name&&a.features===b.features&&a.tips===b.tips&&entryType(a)===entryType(b)&&JSON.stringify([...(a.relatedIds||[])].sort())===JSON.stringify([...(b.relatedIds||[])].sort())&&JSON.stringify([...(a.diseaseIds||[])].sort())===JSON.stringify([...(b.diseaseIds||[])].sort())}
+// Reconcile only records whose previous common version is known. Local edits and
+// local deletions stay local, and divergent edits retain their original common base.
+function sameEntry(a,b){return !a&&!b||!!(a&&b&&entryMatches(a,b));}
+function deletedOf(entries){return Array.isArray(entries?.deletedIds)?entries.deletedIds:[];}
+function trashOf(entries){return Array.isArray(entries?.trash)?entries.trash:[];}
+function withDeleted(entries,ids,trash=[],practice=[]){
+ Object.defineProperty(entries,'deletedIds',{value:[...new Set(ids)],configurable:true});
+ Object.defineProperty(entries,'trash',{value:trash,configurable:true});Object.defineProperty(entries,'practice',{value:practice,configurable:true});return entries;
+}
+function makeTrashRecord(entry,entries,deletedAt=Date.now()){
+ return {id:entry.id,entry,deletedAt,incomingTerms:entries.filter(x=>(x.relatedIds||[]).includes(entry.id)).map(x=>x.id),incomingDiseases:entries.filter(x=>(x.diseaseIds||[]).includes(entry.id)).map(x=>x.id)};
+}
+function stripDeletedLinks(x,ids){return {...x,relatedIds:(x.relatedIds||[]).filter(id=>!ids.has(id)),diseaseIds:(x.diseaseIds||[]).filter(id=>!ids.has(id))};}
+function removeNotesAndLinks(entries,ids){return entries.filter(x=>!ids.has(x.id)).map(x=>stripDeletedLinks(x,ids));}
+function indexNotes(entries){const m=new Map();for(const x of entries){if(m.has(x.id))throw new Error('Dubbele notities gevonden. Niets gewijzigd.');m.set(x.id,x);}return m;}
+function reconcileRemote(local,remote,baseEntries,acknowledged=[],pendingIds=new Set()){
+ const deleted=new Set(deletedOf(remote));
+ const originalBase=indexNotes(baseEntries);
+ // Only a deliberate cloud deletion (tombstone), not a missing record, can remove
+ // a previously synchronized, unchanged local note.
+ const deletionConflicts=[];
+ local=local.filter(x=>{
+  if(!deleted.has(x.id))return true;
+  if(sameEntry(x,originalBase.get(x.id)))return false;
+  deletionConflicts.push(x.name);return true;
+ }).map(x=>stripDeletedLinks(x,deleted));
+ baseEntries=baseEntries.map(x=>stripDeletedLinks(x,deleted));
+ const l=indexNotes(local),r=indexNotes(remote),b=indexNotes(baseEntries);
+ for(const x of acknowledged)b.set(x.id,x);
+ const result=new Map(l),nextBase=new Map(b),conflicts=[];
+ for(const id of new Set([...l.keys(),...r.keys(),...b.keys()])){
+  const a=l.get(id),c=r.get(id),old=b.get(id);
+  if(sameEntry(a,c)){
+   if(c)nextBase.set(id,c);else nextBase.delete(id);
+  }else if(!a&&c&&!old&&!pendingIds.has(id)){
+   // A new remote-only note is additive.
+   result.set(id,c);nextBase.set(id,c);
+  }else if(!a&&c&&old){
+   // Legacy local-only removals become visible again under the new unified deletion policy.
+   if(!pendingIds.has(id)){result.set(id,c);nextBase.set(id,c);}
+  }else if(a&&c&&old&&sameEntry(a,old)){
+   // This device has not edited the note; take the newer cloud version.
+   result.set(id,c);nextBase.set(id,c);
+  }else if(sameEntry(c,old)){
+   // Only the local version changed; retain it and its previous common base.
+  }else{
+   // Local deletion stays local; same-note conflicts are never silently overwritten.
+   conflicts.push((a||c||old).name);
+  }
+ }
+ return {entries:[...result.values()],base:[...nextBase.values()],conflicts,deletionConflicts};
+}
+function syncConflictMessage(name){return 'De notitie “'+name+'” is ook op een ander apparaat gewijzigd. Jouw versie blijft op dit apparaat. Niets overschreven.';}
+function applyRemote(remote,acknowledged=[]){
+ const result=reconcileRemote(data,remote,getSafeBase(),acknowledged,new Set(pendingTrash().map(x=>x.id)));
+ if(editing!==null){
+  // Preserve the saved version of the open editor and its original base until editing ends.
+  const current=data.find(x=>x.id===editing),old=getSafeBase().find(x=>x.id===editing);
+  if(current){result.entries=result.entries.map(x=>x.id===editing?current:x);if(!result.entries.some(x=>x.id===editing))result.entries.push(current);}
+  result.base=result.base.filter(x=>x.id!==editing);if(old)result.base.push(old);
+ }
+ if(JSON.stringify(result.entries)!==JSON.stringify(data)){
+  try{localStorage.setItem(KEY,JSON.stringify(result.entries));}catch{throw new Error('Kon de nieuwe notities niet op dit apparaat bewaren. Maak een back-up.');}
+  data=result.entries;
+ }
+ cloudBaseline=JSON.stringify(remote);cloudDeletedIds=deletedOf(remote);cloudTrash=trashOf(remote);rememberCloudPractice(remote);rememberDriveCheck(remote);rememberSafeBase(result.base);
+ reconcileWithDrive(remote);
+ if(result.deletionConflicts.length){$('syncFeedback').textContent='De notitie “'+result.deletionConflicts[0]+'” is op een ander apparaat verwijderd. Jouw gewijzigde versie blijft op dit apparaat. Maak zo nodig een nieuwe notitie met deze tekst.';$('syncFeedback').hidden=false;}
+ else if(result.conflicts.length){$('syncFeedback').textContent=syncConflictMessage(result.conflicts[0]);$('syncFeedback').hidden=false;}
+ else $('syncFeedback').hidden=true;
+ return result;
+}
 function reconcileWithDrive(remote){const byId=new Map(remote.map(x=>[x.id,x]));dirtyIds=new Set(data.filter(x=>!entryMatches(x,byId.get(x.id))).map(x=>x.id));saveDirtyIds();if(dirtyIds.size||remote.some(x=>!data.some(y=>y.id===x.id)))markLocalPending();else clearLocalPending()}
 function saveDirtyIds(){try{localStorage.setItem(DIRTY_KEY,JSON.stringify([...dirtyIds]))}catch{}render()}
 
@@ -130,32 +562,42 @@ function cloudControls(){let ok=!!googleToken;
  $('googleConnect').hidden=ok;
  $('googleDisconnect').hidden=!ok;
  $('googleDisconnect').disabled=!ok||googleBusy||cloudSaving;
- $('cloudPendingRow').hidden=!localPending;
+ $('cloudPendingRow').hidden=!wantsDrive()||!localPending;storageUI();
  $('googleUpload').disabled=!ok||googleBusy||cloudSaving;
  $('googleDownload').disabled=!ok||googleBusy||cloudSaving;
  $('googleConnect').disabled=googleBusy||cloudSaving;
  $('setupVisibleDrive').disabled=!ok||googleBusy||cloudSaving||visibleReady;
  $('setupVisibleDrive').hidden=visibleReady;
  $('photoTip').hidden=!visibleReady;
+ $('localStorageLabel').dataset.verified=ok&&cloudReady&&visibleReady&&!localPending&&cloudBaseline!==null?'yes':'no';storageUI();
  if(!ok&&localPending&&$('cloudSummary'))$('cloudSummary').textContent='Wijzigingen alleen lokaal bewaard. Verbind Google Drive om later te synchroniseren.';
 }
 function ensureGoogleClient(){
  if(!window.google?.accounts?.oauth2)throw new Error('Google-inloggen is nog niet geladen. Vernieuw de pagina en probeer opnieuw.');
  if(!googleTokenClient)googleTokenClient=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:GOOGLE_SCOPE,include_granted_scopes:false,callback:async response=>{
+  const resumeSync=syncAfterLogin;syncAfterLogin=false;
   if(response.error||!response.access_token){cloudStatus('Google heeft geen toegang verleend. Probeer opnieuw.');window.abcGuideLoginFinished?.();return}
   if(!google.accounts.oauth2.hasGrantedAllScopes(response,GOOGLE_SCOPE)){cloudStatus('Geef toestemming voor de bestanden van het zorgboekje.');window.abcGuideLoginFinished?.();return;}
-  googleToken=response.access_token;cloudBaseline=null;cloudReady=false;visibleReady=false;visibleFolderId=null;visibleFileId=null;cloudControls();
+  forgetDriveCheck();googleToken=response.access_token;trackGoogleSession(response);cloudBaseline=null;cloudReady=false;visibleReady=false;visibleFolderId=null;visibleFileId=null;cloudDeletedIds=[];cloudTrash=[];cloudPractice=[];cloudControls();
   window.abcGuideWaiting?.();
   await initializeCloud(window.abcGuideConsentGranted===true);
+  if(visibleReady){localStorage.setItem('abc-zorgboekje-storage-choice-v18','drive');render();cloudControls();}
   if(typeof window.abcGuideLoginFinished==='function')window.abcGuideLoginFinished();
+  if(resumeSync&&visibleReady&&cloudReady&&localPending)void syncPending(resumeSync.ids);
+ },error_callback:()=>{
+   syncAfterLogin=false;
+   cloudStatus('Google-inloggen is gesloten of niet gelukt. Probeer opnieuw wanneer je wilt.');
+   window.abcGuideLoginFinished?.();cloudControls();
  }});
 }
-$('googleConnect').onclick=()=>{try{if(location.protocol!=='https:')throw new Error('Open de online website via https.');ensureGoogleClient();googleTokenClient.requestAccessToken({prompt:'consent'})}catch(e){cloudStatus(e.message)}};
-$('googleDisconnect').onclick=()=>{cloudReady=false;cloudRevision=cloudSavedRevision;let token=googleToken;googleToken='';cloudFileId=null;visibleReady=false;visibleFileId=null;$('visibleDriveStatus').textContent='Log eerst in bij Google.';if(token&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(token,()=>{});cloudStatus('Verbinding verbroken. Notities blijven op dit apparaat.');cloudControls()};
+$('googleConnect').onclick=()=>{try{if(location.protocol!=='https:')throw new Error('Open de online website via https.');ensureGoogleClient();googleTokenClient.requestAccessToken({prompt:wantsDrive()?'':'consent'})}catch(e){syncAfterLogin=false;cloudStatus(e.message)}};
+$('googleDisconnect').onclick=()=>{forgetDriveCheck();cloudReady=false;cloudRevision=cloudSavedRevision;let token=googleToken;clearGoogleSession();cloudFileId=null;visibleReady=false;visibleFileId=null;$('visibleDriveStatus').textContent='Log eerst in bij Google.';if(token&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(token,()=>{});cloudStatus('Verbinding verbroken. Notities blijven op dit apparaat.');cloudControls()};
 async function googleFetch(url,options={}){
+ checkGoogleSession();
  if(!googleToken)throw new Error('Verbind opnieuw met Google Drive.');
- let response=await fetch(url,{...options,headers:{Authorization:'Bearer '+googleToken,...options.headers}});
- if(response.status===401){googleToken='';cloudReady=false;cloudControls();throw new Error('Je Google-sessie is verlopen. Verbind opnieuw. De notities staan nog op dit apparaat.')}
+ const requestToken=googleToken;
+ let response=await fetch(url,{cache:'no-store',...options,headers:{Authorization:'Bearer '+requestToken,...options.headers}});
+ if(response.status===401){if(googleToken===requestToken)expireGoogleSession();throw new Error('Je Google-sessie is verlopen. Verbind opnieuw. De notities staan nog op dit apparaat.')}
  if(!response.ok){let body=await response.text();throw new Error('Google Drive fout '+response.status+': '+body.slice(0,140))}
  return response;
 }
@@ -168,7 +610,19 @@ function normalizeEntries(j){
  if(!Array.isArray(j.entries)||!j.entries.every(x=>x&&typeof x.name==='string'&&typeof x.features==='string'&&typeof x.tips==='string'))throw new Error('Het cloudbestand is geen geldig ABC Zorgboekje.');
  return j.entries.map(normalizeEntry);
 }
-async function readCloud(file){return normalizeEntries(await(await googleFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media')).json())}
+async function readCloud(file){
+ const payload=await(await googleFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media')).json();
+ const entries=normalizeEntries(payload),ids=payload.deletedIds===undefined?[]:payload.deletedIds;
+ if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string'||!id))throw new Error('Het cloudbestand bevat ongeldige verwijderinformatie. Niets gewijzigd.');
+ const deleted=new Set(ids);
+ if(entries.some(x=>deleted.has(x.id)||[...(x.relatedIds||[]),...(x.diseaseIds||[])].some(id=>deleted.has(id))))throw new Error('Het cloudbestand bevat ongeldige verwijderinformatie. Niets gewijzigd.');
+ if([...getSafeDeleted(),...cloudDeletedIds].some(id=>!deleted.has(id)))throw new Error('Google Drive bevat een oudere versie. Niets gewijzigd. Gebruik de nieuwste versie van het zorgboekje op al jouw apparaten.');
+ const trash=payload.trash===undefined?[]:payload.trash;
+ if(!Array.isArray(trash)||trash.some(t=>!t||typeof t.id!=='string'||!deleted.has(t.id)||!Number.isFinite(t.deletedAt)||!t.entry||t.entry.id!==t.id||typeof t.entry.name!=='string'||typeof t.entry.features!=='string'||typeof t.entry.tips!=='string'||!Array.isArray(t.incomingTerms)||!Array.isArray(t.incomingDiseases))||new Set(trash.map(t=>t.id)).size!==trash.length)throw new Error('De prullenbak in Google Drive is niet geldig. Niets gewijzigd.');
+ const practice=payload.practice===undefined?[]:payload.practice;
+ if(!validPractice(practice)||practice.some(p=>!entries.some(x=>x.id===p.id)&&!trash.some(t=>t.id===p.id)))throw new Error('De oefenkeuzes in Google Drive zijn niet geldig. Niets gewijzigd.');
+ return withDeleted(entries,ids,trash.map(t=>({...t,entry:normalizeEntry(t.entry)})),cleanPractice(practice));
+}
 function replaceLocal(entries){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch{throw new Error('Kon de notities niet op dit apparaat bewaren.')}data=entries;dirtyIds.clear();saveDirtyIds();selected='';render()}
 async function initializeCloud(create=false){
  if(googleBusy)return;
@@ -184,71 +638,86 @@ async function initializeCloud(create=false){
   const file=await findCloudFile();visibleFileId=file?.id||null;
   if(file){
    const remote=await readCloud(file);
-    cloudBaseline=JSON.stringify(remote);
-   if(!data.length&&remote.length&&!localPending){
-    // An empty device may safely retrieve the existing book; no cloud write.
-    replaceLocal(remote);clearLocalPending();
-   }
-   reconcileWithDrive(remote);
-   cloudReady=!remote.some(x=>!data.some(y=>y.id===x.id)||(!entryMatches(x,data.find(y=>y.id===x.id))));
-   cloudStatus(cloudReady?(dirtyIds.size?'Verbonden. Lokale notities verschillen (★). Niets overschreven.':'✓ Google Drive verbonden. Notities komen overeen.'):'Verbonden. Drive bevat andere of gewijzigde notities. Upload geblokkeerd. Maak een back-up en vergelijk de versies.');
+   cloudReady=true;applyRemote(remote);
+   cloudStatus(localPending?'Verbonden. Lokale notities nog synchroniseren.':'✓ Google Drive verbonden. Notities komen overeen.');
   }else{
-   cloudBaseline=null;dirtyIds=new Set(data.map(x=>x.id));saveDirtyIds();
+   if(getSafeBase().length||getSafeDeleted().length)throw new Error('Het eerdere cloudbestand ontbreekt. Er wordt geen nieuw bestand gemaakt.');
+   cloudBaseline=null;cloudDeletedIds=[];cloudTrash=[];cloudPractice=[];rememberDriveCheck([]);dirtyIds=new Set(data.map(x=>x.id));saveDirtyIds();
    if(data.length)markLocalPending();else clearLocalPending();
-   cloudReady=true;
+   cloudReady=true;rememberSafeBase([]);
    cloudStatus('✓ Google Drive verbonden. Nog geen cloudkopie aanwezig.');
   }
   visibleReady=true;localStorage.setItem(VISIBLE_FOLDER_KEY,visibleFolderId);
   $('visibleDriveStatus').textContent='✓ Jouw map 0-ABC Zorgboekje is gekoppeld.';
    try{await prepareFolderExtras();}catch(e){cloudReady=false;visibleReady=false;cloudStatus('Drive-inrichting niet gelukt: '+e.message);$('visibleDriveStatus').textContent+=' Extra bestanden niet volledig ingericht: '+e.message;}
  }catch(e){cloudReady=false;cloudStatus('Drive-controle niet gelukt: '+e.message);$('visibleDriveStatus').textContent=e.message;}
- finally{googleBusy=false;cloudControls()}
+ finally{googleBusy=false;cloudControls();if(trashWorkNeeded())void processTrashSync();}
 }
-function queueCloudSave(){
- if(!googleToken||!cloudReady){if(!googleToken)cloudStatus('Op dit apparaat opgeslagen. Verbind met Google Drive voor cloudopslag.');return}
- cloudRevision++;cloudStatus('Op dit apparaat opgeslagen. Google Drive bijwerken…');
+// Save only the user's explicitly selected records. Older local-only notes are excluded.
+function queueCloudSave(entries=[]){
+ if(!googleToken||!cloudReady||!visibleReady){cloudStatus('Op dit apparaat opgeslagen. Verbind met Google Drive voor cloudopslag.');return}
+ if(!entries.length)return;
+ $('syncFeedback').hidden=true;selectedSaveQueue.push(JSON.parse(JSON.stringify(entries)));
+ cloudStatus('Op dit apparaat opgeslagen. Google Drive bijwerken…');
+ if(googleBusy)cloudControls();
  void flushCloudSaves();
 }
-async function uploadSnapshot(snapshot){
- if(!visibleReady)throw new Error('Koppel eerst jouw map.');
- await syncVisibleSafely(snapshot);
-}
 async function flushCloudSaves(){
- if(cloudSaving||!cloudReady||!googleToken)return;
+ if(cloudSaving||googleBusy||!cloudReady||!googleToken||!selectedSaveQueue.length)return;
  cloudSaving=true;cloudControls();
- let uploadedSnapshot=null;
  try{
-  while(cloudSavedRevision<cloudRevision&&cloudReady&&googleToken){
-   let rev=cloudRevision,snapshot=JSON.parse(JSON.stringify(data));
-   await uploadSnapshot(snapshot);uploadedSnapshot=JSON.stringify(snapshot);cloudSavedRevision=rev;
+  while(selectedSaveQueue.length&&cloudReady&&googleToken){
+   const entries=selectedSaveQueue.shift();
+   await syncVisibleSafely(entries);
   }
-  if(cloudReady&&googleToken&&uploadedSnapshot===JSON.stringify(data)){dirtyIds.clear();saveDirtyIds();clearLocalPending();cloudStatus('✓ Opgeslagen op dit apparaat én in Google Drive ('+data.length+' notities).');$('saveStatus').textContent='✓ Ook opgeslagen in Google Drive.'}
- }catch(e){markLocalPending();cloudStatus('⚠ Alleen op dit apparaat opgeslagen. Google Drive is NIET bijgewerkt: '+e.message);$('saveStatus').textContent='Alleen op dit apparaat opgeslagen. Controleer Google Drive.'}
- finally{cloudSaving=false;cloudControls()}
+  if(cloudReady&&googleToken){
+   cloudStatus(localPending?'✓ Gekozen notities opgeslagen in Google Drive. Andere wijzigingen staan nog op dit apparaat.':'✓ Alles opgeslagen in Google Drive.');
+   $('saveStatus').textContent='✓ Ook opgeslagen in Google Drive.';
+  }
+ }catch(e){
+  selectedSaveQueue.length=0;markLocalPending();
+  cloudStatus('Alleen op dit apparaat opgeslagen. Google Drive niet bijgewerkt: '+e.message);
+  $('saveStatus').textContent='Lokaal bewaard. Controleer Google Drive.';
+  $('syncFeedback').textContent=e.message;$('syncFeedback').hidden=false;
+ }finally{selectedSaveQueue.length=0;cloudSaving=false;cloudControls();if(trashWorkNeeded())void processTrashSync();}
 }
+let syncAfterLogin=false;
 $('syncNowBtn').onclick=()=>{
- if(!googleToken){
-  $('settings').hidden=false;
-  $('settings').scrollIntoView({behavior:'smooth',block:'start'});
-  alert('Verbind eerst met Google Drive via Instellingen. Je lokaal opgeslagen ziektebeelden blijven veilig op dit apparaat.');
+ if((googleBusy&&!backgroundRead)||cloudSaving||selectedSaveQueue.length)return;
+ const ids=manualSelection();
+ if(Array.isArray(ids)&&!ids.length)return;
+ checkGoogleSession();
+ if(!googleToken){syncAfterLogin=pendingChoices.length?{ids}:false;$('googleConnect').click();return;}
+ void syncPending(ids);
+};
+$('googleUpload').onclick=()=>{void syncPending(manualSelection());};
+async function syncPending(ids=null){
+ if(!googleToken||(googleBusy&&!backgroundRead)||cloudSaving||selectedSaveQueue.length)return;
+ if(!cloudReady){await initializeCloud();if(!cloudReady||!googleToken)return;}
+ if(pendingTrash().some(p=>!p.blocked)||practiceWorkNeeded()){await processTrashSync();if(pendingTrash().some(p=>!p.blocked)||practiceWorkNeeded())return;}
+ // Confirm directly from the click, not after an asynchronous background read.
+ // The actual save already fetches and verifies the newest cloud data.
+ const remote=cloudBaseline===null?[]:JSON.parse(cloudBaseline);
+ const changes=data.filter(x=>!remote.some(y=>entryMatches(x,y))&&(ids===null||ids.includes(x.id)));
+ if(!changes.length){
+  if(pendingTrash().length){await processTrashSync();return;}
+  if(data.some(x=>!remote.some(y=>entryMatches(x,y))))return;
+  if(remote.some(x=>!data.some(y=>y.id===x.id))) {const msg='Google Drive bevat nog andere notities. Vernieuw de verbinding om ze op te halen.';cloudStatus(msg);$('syncFeedback').textContent=msg;$('syncFeedback').hidden=false;}
+  else {await refreshConnectedBook();if(cloudReady&&!localPending)cloudStatus('✓ Alles gesynchroniseerd met Google Drive.');}
   return;
  }
- if(googleBusy||cloudSaving){alert('Google Drive is nog bezig. Probeer zo opnieuw.');return}
- $('googleUpload').click();
-};
-$('googleUpload').onclick=async()=>{
- if(!googleToken||googleBusy||cloudSaving)return;
- if(!cloudReady){await initializeCloud();if(!cloudReady)return}
- if(!confirm('Je gaat het HELE boekje op dit apparaat naar Google Drive sturen, inclusief eerder alleen lokaal opgeslagen wijzigingen. De bestaande cloudkopie wordt vervangen. Wil je doorgaan?'))return;cloudRevision++;cloudStatus('Google Drive bijwerken…');await flushCloudSaves();
-};
+ if(!confirm((changes.length===1?'1 notitie':changes.length+' notities')+' naar Google Drive synchroniseren? Andere notities blijven behouden.'))return;
+ queueCloudSave(changes);
+}
 $('googleDownload').onclick=async()=>{
  if(!googleToken||googleBusy||cloudSaving)return;
+ if(pendingTrash().length){cloudStatus('Verwerk eerst de verwijderingen in de prullenbak.');return;}
  googleBusy=true;cloudControls();
  try{
   let file=await findCloudFile();if(!file){cloudStatus('Geen opgeslagen zorgboekje gevonden in Google Drive.');return}
   let remote=await readCloud(file);
   if(!confirm('Je gaat de '+data.length+' notities op dit apparaat vervangen door '+remote.length+' notities uit Google Drive. Heb je een back-up gemaakt?'))return;
-  cloudBaseline=JSON.stringify(remote);cloudReady=false;replaceLocal(remote);cloudFileId=file.id;cloudSavedRevision=cloudRevision;cloudReady=true;clearLocalPending();
+  $('syncFeedback').hidden=true;pendingExcluded.clear();cloudBaseline=JSON.stringify(remote);cloudDeletedIds=deletedOf(remote);cloudTrash=trashOf(remote);rememberCloudPractice(remote);rememberDriveCheck(remote);cloudReady=false;replaceLocal(remote);cloudFileId=file.id;cloudSavedRevision=cloudRevision;cloudReady=true;rememberSafeBase(remote);clearLocalPending();
   cloudStatus('✓ '+data.length+' ziektebeelden opgehaald. Kies bij volgende wijzigingen opnieuw waar je wilt opslaan.');
  }catch(e){cloudStatus('Ophalen mislukt: '+e.message)}finally{googleBusy=false;cloudControls()}
 };
@@ -305,7 +774,7 @@ async function prepareFolderExtras(){
  }
 }
 async function uploadVisible(snapshot){
- const content=JSON.stringify({app:'ABC Zorgboekje',version:27,exportedAt:new Date().toISOString(),entries:snapshot});
+ const content=JSON.stringify({app:'ABC Zorgboekje',version:27,exportedAt:new Date().toISOString(),entries:snapshot,deletedIds:deletedOf(snapshot),trash:trashOf(snapshot),practice:practiceOf(snapshot)});
  if(visibleFileId){
   await googleFetch('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(visibleFileId)+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:content});
  }else{
@@ -315,30 +784,357 @@ async function uploadVisible(snapshot){
   const j=await(await googleFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();visibleFileId=j.id;
  }
 }
-async function syncVisibleSafely(snapshot){
+function mergeSelectedNotes(remote,changes){
+ const merged=new Map();
+ for(const x of remote){if(merged.has(x.id))throw new Error('Dubbele notities in Drive. Niets gewijzigd.');merged.set(x.id,x);}
+ const ids=new Set();
+ for(const x of changes){if(ids.has(x.id))throw new Error('Dubbele lokale notities. Niets gewijzigd.');ids.add(x.id);merged.set(x.id,x);}
+ // A note must not refer to an unavailable note that was intentionally kept local.
+ for(const x of changes){
+  for(const id of [...(x.relatedIds||[]),...(x.diseaseIds||[])]){
+   if(!merged.has(id))throw new Error('Een gekoppelde notitie staat alleen op dit apparaat. Selecteer de gekoppelde notitie ook en synchroniseer ze samen.');
+  }
+ }
+ const before=new Map(remote.map(x=>[x.id,x]));
+ for(const id of ids){
+  const x=merged.get(id);
+  for(const [otherId,y] of merged){
+   if(id===otherId)continue;
+   const a=(x.diseaseIds||[]).includes(otherId),b=(y.diseaseIds||[]).includes(id);
+   const oldA=(before.get(id)?.diseaseIds||[]).includes(otherId),oldB=(before.get(otherId)?.diseaseIds||[]).includes(id);
+   if(a!==b&&(a!==oldA||b!==oldB))throw new Error('Deze ziektebeelden zijn gekoppeld. Selecteer beide notities en synchroniseer ze samen.');
+  }
+ }
+ return withDeleted([...merged.values()],deletedOf(remote),trashOf(remote),practiceOf(remote));
+}
+function safeSelectedChanges(remote,changes,baseEntries){
+ const r=indexNotes(remote),b=indexNotes(baseEntries),seen=new Set(),safe=[],ack=[];
+ for(const x of changes){
+  if(seen.has(x.id))throw new Error('Dubbele lokale notities. Niets gewijzigd.');seen.add(x.id);
+  const c=r.get(x.id),old=b.get(x.id);
+  if(deletedOf(remote).includes(x.id))throw new Error('De notitie “'+x.name+'” is op een ander apparaat verwijderd. Jouw tekst blijft op dit apparaat. Maak zo nodig een nieuwe notitie.');
+  if(sameEntry(x,c)){ack.push(x);continue;}
+  if(sameEntry(c,old)){safe.push(x);ack.push(x);continue;}
+  if(old&&sameEntry(x,old)&&c)continue; // Local was unchanged: keep remote.
+  throw new Error(syncConflictMessage(x.name));
+ }
+ return {safe,ack};
+}
+async function syncVisibleSafely(changes){
  if(!visibleReady)throw new Error('De map is niet gekoppeld.');
  if(!await verifyFolder(visibleFolderId)){
-  visibleReady=false;throw new Error('De zichtbare map is verwijderd of niet meer toegankelijk. Er wordt geen nieuwe map gemaakt.');
+  visibleReady=false;cloudReady=false;throw new Error('De zichtbare map is verwijderd of niet meer toegankelijk. Er wordt geen nieuwe map gemaakt.');
  }
  const file=await visibleFileInFolder(visibleFolderId);
- if(!file&&visibleFileId)throw new Error('Het cloudbestand ontbreekt. Niets overschreven.');
- if(file){
-  visibleFileId=file.id;
-  const remote=await readCloud(file);
-   if(cloudBaseline===null||JSON.stringify(remote)!==cloudBaseline)throw new Error("Het zorgboekje in Drive is gewijzigd. Maak een back-up en haal de nieuwste versie op. Niets overschreven.");
-  // Never overwrite a cloud copy with entries not present in this snapshot.
-  const localIds=new Set(snapshot.map(x=>x.id));
-  if(remote.some(x=>!localIds.has(x.id)))throw new Error('De zichtbare Drive-kopie bevat andere notities. Maak een back-up en vergelijk eerst; niets overschreven.');
+ if((!file&&visibleFileId)||(file&&visibleFileId&&file.id!==visibleFileId)){
+  cloudReady=false;throw new Error('Het cloudbestand is gewijzigd of ontbreekt. Niets overschreven.');
  }
- await uploadVisible(snapshot);
-  cloudBaseline=JSON.stringify(snapshot);
+ let remote=[];
+ if(file){remote=await readCloud(file);visibleFileId=file.id;}
+ let plan;
+ try{plan=safeSelectedChanges(remote,changes,getSafeBase());}
+ catch(e){applyRemote(remote);throw e;}
+ const merged=mergeSelectedNotes(remote,plan.safe);
+ if(JSON.stringify(merged)!==JSON.stringify(remote)||!file){
+  // A second read narrows the race window for the shared JSON file.
+  if(file&&!sameCloudState(remote,await readCloud(file)))throw new Error('Google Drive is zojuist gewijzigd. Probeer opnieuw te synchroniseren.');
+  await uploadVisible(merged);
+  // Read back; if another writer intervened, do not claim these notes are synchronized.
+  const verified=await readCloud({id:visibleFileId});
+  if(!sameCloudState(merged,verified))throw new Error('Google Drive is tegelijk gewijzigd. Jouw notities blijven op dit apparaat. Probeer opnieuw.');
+ }
+ applyRemote(merged,plan.ack);
+ return merged;
 }
+function sameDeleted(a,b){return JSON.stringify([...new Set(a)].sort())===JSON.stringify([...new Set(b)].sort());}
+function sameTrash(a,b){return JSON.stringify([...a].sort((x,y)=>x.id.localeCompare(y.id)))===JSON.stringify([...b].sort((x,y)=>x.id.localeCompare(y.id)));}
+function samePractice(a,b){return JSON.stringify([...a].sort((x,y)=>x.id.localeCompare(y.id)))===JSON.stringify([...b].sort((x,y)=>x.id.localeCompare(y.id)));}
+function sameCloudState(a,b){return sameBook(a,b)&&sameDeleted(deletedOf(a),deletedOf(b))&&sameTrash(trashOf(a),trashOf(b))&&samePractice(practiceOf(a),practiceOf(b));}
+function sameBook(a,b){const m=indexNotes(b);return a.length===b.length&&a.every(x=>sameEntry(x,m.get(x.id)));}
+// Read-only update on focus and while the book is open. Never touch an open editor.
+async function refreshConnectedBook(){
+ if(!wantsDrive()||!googleToken||!cloudReady||!visibleReady||googleBusy||cloudSaving||bulkMode||conflictReview||!$('editor').classList.contains('hidden'))return;
+ checkGoogleSession();if(!googleToken)return;
+ backgroundRead=true;googleBusy=true;cloudControls();
+ try{
+  const file=await findCloudFile();
+  if(!file){
+   if(visibleFileId){cloudReady=false;throw new Error('Het cloudbestand ontbreekt. Er wordt geen nieuw bestand gemaakt.');}
+   return;
+  }
+  if(visibleFileId&&file.id!==visibleFileId){cloudReady=false;throw new Error('Het cloudbestand is gewijzigd. Controle nodig.');}
+  const remote=await readCloud(file);
+  if(bulkMode||conflictReview||!$('editor').classList.contains('hidden')||!googleToken||selectedSaveQueue.length)return;
+  const previousFileId=visibleFileId;visibleFileId=file.id;
+  if(previousFileId===file.id&&cloudBaseline!==null&&sameBook(JSON.parse(cloudBaseline),remote)&&sameDeleted(cloudDeletedIds,deletedOf(remote))&&sameTrash(cloudTrash,trashOf(remote))&&samePractice(cloudPractice,practiceOf(remote))&&sameBook(getSafeBase(),remote))return;
+  applyRemote(remote);
+ }catch(e){cloudStatus('Google Drive controleren lukt nu niet. Notities blijven op dit apparaat.');if(!cloudReady){$('syncFeedback').textContent=e.message;$('syncFeedback').hidden=false;}}
+ finally{
+  backgroundRead=false;googleBusy=false;
+  if(selectedSaveQueue.length&&(!cloudReady||!googleToken)){selectedSaveQueue.length=0;markLocalPending();$('syncFeedback').textContent='Google Drive is niet beschikbaar. Jouw notities zijn lokaal bewaard.';$('syncFeedback').hidden=false;}
+  cloudControls();if(selectedSaveQueue.length)void flushCloudSaves();else if(trashWorkNeeded())void processTrashSync();
+ }
+}
+window.addEventListener('focus',()=>void refreshConnectedBook());
+window.addEventListener('pageshow',()=>void refreshConnectedBook());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshConnectedBook();});
+setInterval(()=>{if(!document.hidden){if(trashState.local.some(t=>trashExpired(t)))renderTrash();void refreshConnectedBook();}},15000);
+// A conflict can only be resolved against the exact two versions the user reviewed.
+function conflictCandidates(){
+ if(!googleToken||cloudBaseline===null)return [];
+ const remote=indexNotes(JSON.parse(cloudBaseline)),base=indexNotes(getSafeBase());
+ return data.filter(x=>{const c=remote.get(x.id),old=base.get(x.id);return c&&!sameEntry(x,c)&&!sameEntry(x,old)&&!sameEntry(c,old);});
+}
+function renderConflictChoices(){
+ const notes=conflictCandidates();
+ $('conflictChoices').hidden=!notes.length||!!conflictReview;
+ $('conflictChoices').innerHTML=notes.map(x=>'<button type="button" class="btn secondary" data-conflict-id="'+safe(x.id)+'">Bekijk beide versies: '+safe(x.name)+'</button>').join('');
+ const locked=!googleToken||!cloudReady||googleBusy||cloudSaving||selectedSaveQueue.length>0;
+ for(const id of ['chooseConflictLocal','chooseConflictCloud','saveConflictMerge'])$(id).disabled=locked;
+ for(const id of ['conflictFeatures','conflictTips','conflictMeta','showConflictMerge','closeConflictReview'])$(id).disabled=googleBusy&&!backgroundRead;
+}
+function conflictMetaEqual(a,b){
+ return a.name===b.name&&entryType(a)===entryType(b)&&JSON.stringify([...(a.relatedIds||[])].sort())===JSON.stringify([...(b.relatedIds||[])].sort())&&JSON.stringify([...(a.diseaseIds||[])].sort())===JSON.stringify([...(b.diseaseIds||[])].sort());
+}
+function conflictVersionHTML(title,x,remote){
+ const all=new Map([...data,...remote].map(y=>[y.id,y.name]));
+ const links=[...(x.relatedIds||[]),...(x.diseaseIds||[])].map(id=>all.get(id)||'Onbekende notitie');
+ return '<h3>'+safe(title)+'</h3><p><strong>'+safe(x.name)+'</strong> · '+(entryType(x)==='term'?'Medisch woord':'Ziektebeeld')+'</p><p><strong>Mijn uitleg</strong>\n'+safe(x.features||'Geen tekst')+'</p><p><strong>Tips / extra uitleg</strong>\n'+safe(x.tips||'Geen tekst')+'</p>'+(links.length?'<p><strong>Koppelingen:</strong> '+safe(links.join(', '))+'</p>':'');
+}
+function openConflict(id){
+ if(conflictReview||!conflictCandidates().some(x=>x.id===id))return;
+ const remote=JSON.parse(cloudBaseline),a=data.find(x=>x.id===id),c=remote.find(x=>x.id===id),old=getSafeBase().find(x=>x.id===id);
+ conflictReview=JSON.parse(JSON.stringify({id,local:a,cloud:c,base:old||null}));
+ $('conflictTitle').textContent=a.name;
+ $('conflictLocal').innerHTML=conflictVersionHTML('Op jouw apparaat',a,remote);
+ $('conflictCloud').innerHTML=conflictVersionHTML('In Google Drive',c,remote);
+ $('conflictMergeForm').hidden=true;$('conflictReviewStatus').textContent='';
+ $('conflictMeta').value='local';$('conflictReview').hidden=false;renderConflictChoices();
+ $('conflictReview').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeConflict(){
+ conflictReview=null;$('conflictReview').hidden=true;$('conflictMergeForm').hidden=true;renderConflictChoices();
+}
+function mergeReviewText(base,local,cloud){
+ if(local===cloud)return local;
+ if(local===base)return cloud;
+ if(cloud===base)return local;
+ // When both added text to the end of the same original, keep it only once.
+ if(local.startsWith(base)&&cloud.startsWith(base)){
+  const a=local.slice(base.length).trim(),b=cloud.slice(base.length).trim();
+  return [...new Set([base.trim(),a,b].filter(Boolean))].join('\n');
+ }
+ // Other changes may overlap. Preserve both versions for manual review.
+ return [local,cloud].filter(Boolean).join('\n\n');
+}
+function updateConflictCount(){
+ for(const [field,count] of [['conflictFeatures','conflictFeaturesCount'],['conflictTips','conflictTipsCount']]){
+  const n=$(field).value.length;$(count).textContent=n+' / 420 tekens'+(n>420?' – maak de tekst korter':'');$(count).classList.toggle('over',n>420);
+ }
+}
+function showConflictMerge(){
+ if(!conflictReview)return;
+ if(!$('conflictMergeForm').hidden)return;
+ const {local,cloud,base}=conflictReview;
+ $('conflictFeatures').value=mergeReviewText(base?.features||'',local.features,cloud.features);
+ $('conflictTips').value=mergeReviewText(base?.tips||'',local.tips,cloud.tips);
+ $('conflictMetaChoice').hidden=conflictMetaEqual(local,cloud);$('conflictMergeForm').hidden=false;updateConflictCount();
+ $('conflictMergeForm').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function chosenConflictVersion(review,mode){
+ if(mode==='local')return review.local;
+ if(mode==='cloud')return review.cloud;
+ const features=$('conflictFeatures').value.trim(),tips=$('conflictTips').value.trim();
+ if(features.length>420||tips.length>420)throw new Error('Maak de tekst korter. Maximaal 420 tekens per onderdeel.');
+ const meta=$('conflictMeta').value==='cloud'?review.cloud:review.local;
+ return {...meta,features,tips};
+}
+function ensureConflictNameUnique(entries,desired){
+ if(entries.some(x=>x.id!==desired.id&&entryType(x)===entryType(desired)&&x.name.trim().toLocaleLowerCase('nl')===desired.name.trim().toLocaleLowerCase('nl')))throw new Error('Er bestaat al een notitie met deze naam. Niets vervangen.');
+}
+async function resolveConflict(mode){
+ if(!conflictReview||!googleToken||!cloudReady||googleBusy||cloudSaving||selectedSaveQueue.length)return;
+ const review=conflictReview;
+ let desired;
+ try{desired=chosenConflictVersion(review,mode);}
+ catch(e){$('conflictReviewStatus').textContent=e.message;return;}
+ if(!confirm(mode==='merge'?'Wil je deze samengevoegde notitie bewaren?':'Wil je deze versie bewaren en de andere versie vervangen?'))return;
+ googleBusy=true;cloudControls();$('conflictReviewStatus').textContent='Even geduld…';
+ try{
+  const file=await findCloudFile();
+  if(!file||file.id!==visibleFileId)throw new Error('Het zorgboekje in Drive is gewijzigd. Niets vervangen.');
+  const remote=await readCloud(file);
+  if(!sameEntry(data.find(x=>x.id===review.id),review.local)||!sameEntry(remote.find(x=>x.id===review.id),review.cloud))throw new Error('Een versie is opnieuw gewijzigd. Kopieer zo nodig jouw tekst, sluit dit scherm en bekijk beide versies opnieuw.');
+  ensureConflictNameUnique(data,desired);ensureConflictNameUnique(remote,desired);
+  // Check that neither version would break existing links.
+  mergeSelectedNotes(data,[desired]);
+  let verified=remote;
+  if(mode!=='cloud'){
+   const merged=mergeSelectedNotes(remote,[desired]);
+   if(!sameCloudState(remote,await readCloud(file)))throw new Error('Google Drive is zojuist gewijzigd. Niets vervangen. Sluit dit scherm en bekijk beide versies opnieuw.');
+   if(!sameEntry(data.find(x=>x.id===review.id),review.local))throw new Error('Jouw notitie is opnieuw gewijzigd. Niets vervangen.');
+   await uploadVisible(merged);
+   verified=await readCloud(file);
+   if(!sameCloudState(merged,verified))throw new Error('Google Drive is tegelijk gewijzigd. Jouw tekst blijft lokaal bewaard. Controleer beide versies opnieuw.');
+  }
+  // Do not discard any further local edit made while the network request was running.
+  if(sameEntry(data.find(x=>x.id===review.id),review.local)){
+   const next=data.map(x=>x.id===review.id?desired:x);
+   localStorage.setItem(KEY,JSON.stringify(next));data=next;
+  }
+  closeConflict();applyRemote(verified,[desired]);
+  cloudStatus('✓ De gekozen versie is opgeslagen.');
+ }catch(e){$('conflictReviewStatus').textContent=e.message;cloudStatus(e.message);}
+ finally{googleBusy=false;cloudControls();if(selectedSaveQueue.length)void flushCloudSaves();}
+}
+$('conflictChoices').addEventListener('click',e=>{const b=e.target.closest('[data-conflict-id]');if(b)openConflict(b.dataset.conflictId);});
+$('chooseConflictLocal').onclick=()=>void resolveConflict('local');
+$('chooseConflictCloud').onclick=()=>void resolveConflict('cloud');
+$('showConflictMerge').onclick=showConflictMerge;
+$('saveConflictMerge').onclick=()=>void resolveConflict('merge');
+$('closeConflictReview').onclick=()=>{if(googleBusy&&!backgroundRead)return;closeConflict();void refreshConnectedBook();};
+$('conflictFeatures').addEventListener('input',updateConflictCount);
+$('conflictTips').addEventListener('input',updateConflictCount);
+// Deletion choices are explicit, with no automatic cloud deletion for local-only use.
+function hideDeleteChoice(){}
+function finishDeleteSelection(){bulkIds.clear();bulkMode=false;closeEdit();}
+function beginDelete(ids){
+ if(deleteBusy)return;
+ ids=[...new Set(ids)].filter(id=>data.some(x=>x.id===id));if(!ids.length)return;
+ if(!confirm((ids.length===1?'Deze notitie':ids.length+' notities')+' naar de prullenbak verplaatsen? Je kunt '+(ids.length===1?'deze':'ze')+' binnen 10 dagen terugzetten.'+(wantsDrive()?' Na synchronisatie verdwijnt de notitie op al jouw apparaten.':'')))return;
+ const set=new Set(ids),old=data,prev=trashState,now=Date.now(),folder=wantsDrive()?currentTrashFolder():null;
+ const records=old.filter(x=>set.has(x.id)).map(x=>makeTrashRecord(x,old,now));
+ const base=indexNotes(getSafeBase());
+ const pending=folder?records.map(t=>({id:t.id,folder,record:t,base:base.get(t.id)||null,blocked:false})):[];
+ try{
+  saveTrashState({local:[...prev.local.filter(t=>!set.has(t.id)),...records],pending:[...prev.pending.filter(p=>!set.has(p.id)),...pending]});
+  const next=removeNotesAndLinks(old,set);localStorage.setItem(KEY,JSON.stringify(next));data=next;
+ }catch(e){try{saveTrashState(prev);}catch{}alert('Verplaatsen naar de prullenbak is niet gelukt. Maak een back-up.');return;}
+ for(const x of data)if(!sameEntry(x,old.find(y=>y.id===x.id)))dirtyIds.add(x.id);
+ for(const id of ids)dirtyIds.delete(id);
+ if(wantsDrive())markLocalPending();finishDeleteSelection();saveDirtyIds();render();
+ cloudStatus('✓ Naar de prullenbak verplaatst.');
+ if(folder&&googleToken)void processTrashSync();
+}
+function trashWorkNeeded(){return !!(googleToken&&cloudReady&&visibleReady&&(pendingTrash().some(p=>!p.blocked&&!data.some(x=>x.id===p.id))||cloudTrash.some(t=>trashExpired(t))||practiceWorkNeeded()));}
+function planTrashSync(remote,pending,now=Date.now()){
+ const r=indexNotes(remote),deleted=new Set(deletedOf(remote)),remove=new Set(),done=[],blocked=[];
+ let trash=trashOf(remote).filter(t=>!trashExpired(t,now));
+ for(const p of pending){
+  const c=r.get(p.id);
+  if(c&&!sameEntry(c,p.base)&&!sameEntry(c,p.record.entry)){blocked.push(p.id);continue;}
+  if(!c&&p.base&&!deleted.has(p.id)){blocked.push(p.id);continue;}
+  if(c){
+   remove.add(p.id);deleted.add(p.id);
+   if(!trashExpired(p.record,now))trash=[...trash.filter(t=>t.id!==p.id),makeTrashRecord(c,remote,p.record.deletedAt)];
+  }
+  done.push(p.id);
+ }
+ const entries=removeNotesAndLinks(remote,remove),keep=new Set([...entries.map(x=>x.id),...trash.map(t=>t.id)]);
+ return {book:withDeleted(entries,deleted,trash,practiceOf(remote).filter(p=>keep.has(p.id))),done,blocked};
+}
+async function processTrashSync(){
+ if(!wantsDrive()||!googleToken||!cloudReady||!visibleReady||googleBusy||cloudSaving||selectedSaveQueue.length||deleteBusy)return;
+ const candidates=pendingTrash().filter(p=>!p.blocked&&!data.some(x=>x.id===p.id));
+ const practiceOnly=!candidates.length&&!cloudTrash.some(t=>trashExpired(t));
+ if(practiceOnly&&!practiceWorkNeeded())return;
+ deleteBusy=true;googleBusy=true;cloudControls();
+ try{
+  const file=await findCloudFile();
+  if((!file&&visibleFileId)||(file&&visibleFileId&&file.id!==visibleFileId))throw new Error('Het cloudbestand is gewijzigd of ontbreekt. Niets verwijderd.');
+  const remote=file?await readCloud(file):withDeleted([],[],[]);
+  const plan=planTrashSync(remote,candidates);plan.book=planPracticeSync(plan.book);
+  let verified=remote;
+  if(!sameCloudState(remote,plan.book)){
+   if(!file||!sameCloudState(remote,await readCloud(file)))throw new Error('Google Drive is zojuist gewijzigd. Probeer opnieuw.');
+   visibleFileId=file.id;await uploadVisible(plan.book);verified=await readCloud(file);
+   if(!sameCloudState(plan.book,verified))throw new Error('Google Drive is tegelijk gewijzigd. Controleer het zorgboekje.');
+  }
+  const done=new Set(plan.done),blocked=new Set(plan.blocked),folder=currentTrashFolder();
+  // Identical local copies are redundant after verified cloud storage. Keep a differing local draft.
+  const cloudRecords=new Map(trashOf(verified).map(t=>[t.id,t]));
+  const local=trashState.local.filter(t=>!(done.has(t.id)&&cloudRecords.has(t.id)&&sameEntry(t.entry,cloudRecords.get(t.id).entry)));
+  const pending=trashState.pending.filter(p=>p.folder!==folder||!done.has(p.id)).map(p=>p.folder===folder&&blocked.has(p.id)?{...p,blocked:true}:p);
+  saveTrashState({local,pending});pruneLocalTrash();applyRemote(verified);
+  if(plan.blocked.length){$('syncFeedback').textContent='Een verwijderde notitie is op een ander apparaat gewijzigd. Zet deze terug via de prullenbak en vergelijk de versies.';$('syncFeedback').hidden=false;}
+  cloudStatus(plan.blocked.length?'Controle nodig bij de prullenbak.':practiceOnly?'✓ Oefenkeuzes gesynchroniseerd.':'✓ Prullenbak gesynchroniseerd.');
+ }catch(e){$('syncFeedback').textContent=(practiceOnly?'Oefenkeuzes':'Prullenbak')+' nog niet gesynchroniseerd. '+e.message;$('syncFeedback').hidden=false;cloudStatus(e.message);}
+ finally{deleteBusy=false;googleBusy=false;cloudControls();if(selectedSaveQueue.length)void flushCloudSaves();}
+}
+function restorePlan(entries,record,newId){
+ const byId=indexNotes(entries),old=record.entry;
+ if(byId.has(newId))throw new Error('De notitie bestaat al. Niets teruggezet.');
+ if(entries.some(x=>entryType(x)===entryType(old)&&x.name.trim().toLocaleLowerCase('nl')===old.name.trim().toLocaleLowerCase('nl')))throw new Error('Er bestaat al een notitie met deze naam. Niets teruggezet.');
+ const note={...old,id:newId,relatedIds:(old.relatedIds||[]).filter(id=>byId.has(id)&&entryType(byId.get(id))==='disease'),diseaseIds:[...new Set([...(old.diseaseIds||[]),...(record.incomingDiseases||[])])].filter(id=>byId.has(id)&&entryType(byId.get(id))==='disease')};
+ if(entryType(note)==='term')note.diseaseIds=[];else note.relatedIds=[];
+ const restored=entries.map(x=>{
+  if(entryType(note)==='disease'&&entryType(x)==='disease'&&note.diseaseIds.includes(x.id))return {...x,diseaseIds:[...new Set([...(x.diseaseIds||[]),newId])]};
+  if(entryType(note)==='disease'&&entryType(x)==='term'&&(record.incomingTerms||[]).includes(x.id))return {...x,relatedIds:[...new Set([...(x.relatedIds||[]),newId])]};
+  return x;
+ });
+ return [...restored,note];
+}
+function renderTrash(){
+ pruneLocalTrash();const now=Date.now(),pending=new Set(trashState.pending.map(p=>p.id));
+ const local=trashState.local.filter(t=>!trashExpired(t,now)||pending.has(t.id));
+ const cloud=googleToken?cloudTrash.filter(t=>!trashExpired(t,now)):[];
+ const items=[...local.map(t=>({t,place:'local'})),...cloud.filter(t=>!local.some(l=>l.id===t.id&&sameEntry(l.entry,t.entry))).map(t=>({t,place:'cloud'}))];
+ $('trashCount').textContent='('+items.length+(wantsDrive()&&!googleToken?' lokaal':'')+')';
+ const busy=deleteBusy||googleBusy||cloudSaving||selectedSaveQueue.length>0;
+ $('trashItems').innerHTML=items.length?items.map(({t,place})=>{
+  const days=Math.max(0,Math.ceil((t.deletedAt+TRASH_DAYS-now)/86400000));
+  const label=place==='cloud'?'Google Drive':'Op dit apparaat';
+  const p=trashState.pending.find(p=>p.id===t.id);
+  const info=p?.blocked?'Verwijdering geblokkeerd':p?'Nog niet gesynchroniseerd':days===1?'Nog 1 dag':'Nog '+days+' dagen';
+  return '<div style="border-top:1px solid var(--line);padding:10px 0"><strong>'+safe(t.entry.name)+'</strong><p class="hint">'+label+' · '+info+'</p><button class="btn secondary" type="button" data-trash-id="'+safe(t.id)+'" data-trash-place="'+place+'" '+(busy?'disabled':'')+'>Terugzetten</button></div>';
+ }).join(''):'<p class="hint">'+(wantsDrive()&&!googleToken?'Verbind met Google om de prullenbak in Google Drive te bekijken.':'De prullenbak is leeg.')+'</p>';
+}
+async function restoreFromTrash(id,place){
+ if(deleteBusy||googleBusy||cloudSaving||selectedSaveQueue.length)return;
+ const record=(place==='cloud'?cloudTrash:trashState.local).find(t=>t.id===id);
+ const pending=trashState.pending.find(p=>p.id===id);
+ if(!record||(trashExpired(record)&&!pending))return;
+ if(!confirm('Wil je “'+record.entry.name+'” terugzetten?'))return;
+ $('trashStatus').textContent='Even geduld…';deleteBusy=true;googleBusy=true;cloudControls();
+ try{
+  if(place==='local'){
+   // An unsent deletion is cancelled. A previously cloud-deleted note gets a new ID.
+   const restoreId=pending&&!cloudDeletedIds.includes(id)?id:crypto.randomUUID();
+   const next=restorePlan(data,record,restoreId);
+   localStorage.setItem(KEY,JSON.stringify(next));data=next;copyPracticeId(id,restoreId);
+   saveTrashState({local:trashState.local.filter(t=>t.id!==id),pending:trashState.pending.filter(p=>p.id!==id)});
+   if(wantsDrive()){
+    if(cloudBaseline!==null)reconcileWithDrive(JSON.parse(cloudBaseline));else{dirtyIds.add(restoreId);saveDirtyIds();markLocalPending();}
+   }
+   $('trashStatus').textContent='✓ Teruggezet op dit apparaat.';
+  }else{
+   if(!googleToken||!cloudReady||!visibleReady)throw new Error('Verbind eerst met Google Drive.');
+   const file=await findCloudFile();if(!file||file.id!==visibleFileId)throw new Error('Het cloudbestand is gewijzigd. Niets teruggezet.');
+   const remote=await readCloud(file),fresh=trashOf(remote).find(t=>t.id===id);
+   if(!fresh||trashExpired(fresh)||!sameEntry(fresh.entry,record.entry))throw new Error('Deze notitie is al teruggezet of verlopen. Niets gewijzigd.');
+   const newId=crypto.randomUUID();
+   // Check for duplicates and preserve only links to existing notes.
+   restorePlan(data,fresh,newId);
+   const oldPractice=practiceOf(remote).find(p=>p.id===id);
+   const practice=practiceOf(remote).filter(p=>p.id!==id);
+   if(oldPractice)practice.push({...oldPractice,id:newId});
+   const merged=withDeleted(restorePlan(remote,fresh,newId),deletedOf(remote),trashOf(remote).filter(t=>t.id!==id),practice);
+   if(!sameCloudState(remote,await readCloud(file)))throw new Error('Google Drive is zojuist gewijzigd. Probeer opnieuw.');
+   await uploadVisible(merged);const verified=await readCloud(file);
+   if(!sameCloudState(merged,verified))throw new Error('Google Drive is tegelijk gewijzigd. Controleer het zorgboekje.');
+   applyRemote(verified);$('trashStatus').textContent='✓ Teruggezet in Google Drive en op dit apparaat.';
+  }
+ }catch(e){$('trashStatus').textContent=e.message;}
+ finally{deleteBusy=false;googleBusy=false;render();cloudControls();}
+}
+$('trashToggle').onclick=()=>{const panel=$('trashPanel');panel.hidden=!panel.hidden;$('trashToggle').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)renderTrash();};
+$('trashItems').addEventListener('click',e=>{const b=e.target.closest('[data-trash-id]');if(b)void restoreFromTrash(b.dataset.trashId,b.dataset.trashPlace);});
 $('setupVisibleDrive').onclick=async()=>{
  if(!googleToken||googleBusy||cloudSaving)return;
  await initializeCloud(true);
  if(typeof window.abcGuideDriveFinished==='function')window.abcGuideDriveFinished();
 };
-cloudControls();
+render();cloudControls();
 
 // Startgids: na toestemming en Google-login de map koppelen.
 (function(){
@@ -357,20 +1153,20 @@ cloudControls();
  el('guideBackThree').onclick=()=>showStep(2);
  const CHOICE='abc-zorgboekje-storage-choice-v18';
  const message=t=>{el('guideMessage').textContent=t;el('guideMessage').hidden=false;};
- el('guideLater').onclick=()=>{localStorage.setItem(CHOICE,'local');close();};
+ el('guideLater').onclick=()=>{localStorage.setItem(CHOICE,'local');close();render();cloudControls();};
  el('guideLogin').onclick=async()=>{if(location.protocol!=='https:'){message('Open de online website om in te loggen bij Google.');return;}message('Google Drive wordt geopend…');if(googleToken){window.abcGuideWaiting?.();await initializeCloud(true);window.abcGuideLoginFinished();}else el('googleConnect').click();};
  window.abcGuideWaiting=()=>{if(el('startGuide').hidden||step!==3)return;el('guideThree').hidden=true;el('guideStepText').hidden=true;el('guideMessage').hidden=true;el('guideTitle').textContent='Even geduld…';el('guideWaiting').hidden=false;};
  window.abcGuideLoginFinished=()=>{
   if(el('startGuide').hidden||step!==3)return;
   if(!googleToken){message('Inloggen is niet gelukt. Probeer opnieuw.');return;}
-  if(visibleReady){localStorage.setItem(CHOICE,'drive');close();return;}
+  if(visibleReady){localStorage.setItem(CHOICE,'drive');close();render();cloudControls();return;}
   if(!cloudReady){showStep(3);message(el('googleStatus').textContent);return;}
   message('Je map in Google Drive wordt gecontroleerd…');
   el('setupVisibleDrive').click();
  };
  window.abcGuideDriveFinished=()=>{
   if(el('startGuide').hidden||step!==3)return;
-  if(visibleReady){localStorage.setItem(CHOICE,'drive');close();}
+  if(visibleReady){localStorage.setItem(CHOICE,'drive');close();render();cloudControls();}
   else {showStep(3);message('De map is nog niet gekoppeld. Kijk bij Instellingen voor meer informatie, of probeer opnieuw.');}
  };
  el('guideOpenSettings').addEventListener('click',()=>{window.abcSkipInstall?.();open();});
